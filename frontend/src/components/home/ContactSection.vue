@@ -25,11 +25,17 @@ const validate = () => {
 }
 
 const submit = async () => {
+  if (loading.value) return
   status.value = { type: '', message: '' }
   if (!validate()) return
   loading.value = true
   try {
-    await api.post('/contact', form.value)
+    await api.post('/contact', {
+      name: form.value.name.trim(),
+      email: form.value.email.trim(),
+      subject: form.value.subject.trim(),
+      message: form.value.message.trim(),
+    })
     status.value = { type: 'success', message: 'Your message has been sent successfully. Thank you for reaching out.' }
     form.value = { name: '', email: '', subject: '', message: '' }
     errors.value = {}
