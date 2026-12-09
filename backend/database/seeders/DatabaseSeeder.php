@@ -10,13 +10,21 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $adminEmail = env('ADMIN_EMAIL', 'admin@zabiazami.local');
-        $adminPassword = env('ADMIN_PASSWORD', 'ChangeMe123!');
+        $adminEmail = env('ADMIN_EMAIL');
+        $adminPassword = env('ADMIN_PASSWORD');
+
+        if (app()->environment('production') && (! $adminEmail || ! $adminPassword)) {
+            throw new RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD before seeding in production.');
+        }
+
+        $adminEmail = $adminEmail ?: 'admin@zabiazami.local';
+        $adminPassword = $adminPassword ?: 'ChangeMe123!';
 
         $user = User::updateOrCreate(
             ['email' => $adminEmail],
