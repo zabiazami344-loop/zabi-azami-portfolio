@@ -12,24 +12,34 @@ const loading = ref(false)
 const github = computed(() => profile.value.socials?.find(s => s.icon === 'github')?.url || '#')
 const linkedin = computed(() => profile.value.socials?.find(s => s.icon === 'linkedin')?.url || '#')
 
-const validate = () => {
+const validate = (values) => {
   const e = {}
-  if (!form.value.name.trim()) e.name = 'Name is required.'
-  if (!form.value.email.trim()) e.email = 'Email is required.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email)) e.email = 'Please enter a valid email address.'
-  if (!form.value.subject.trim()) e.subject = 'Subject is required.'
-  if (!form.value.message.trim()) e.message = 'Message is required.'
-  else if (form.value.message.trim().length < 10) e.message = 'Message should be at least 10 characters.'
+  if (!values.name) e.name = 'Name is required.'
+  else if (values.name.length > 120) e.name = 'Name must be 120 characters or fewer.'
+  if (!values.email) e.email = 'Email is required.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) e.email = 'Please enter a valid email address.'
+  else if (values.email.length > 150) e.email = 'Email must be 150 characters or fewer.'
+  if (values.subject.length > 200) e.subject = 'Subject must be 200 characters or fewer.'
+  if (!values.message) e.message = 'Message is required.'
+  else if (values.message.length < 10) e.message = 'Message should be at least 10 characters.'
+  else if (values.message.length > 5000) e.message = 'Message must be 5000 characters or fewer.'
   errors.value = e
   return Object.keys(e).length === 0
 }
 
 const submit = async () => {
+  if (loading.value) return
   status.value = { type: '', message: '' }
-  if (!validate()) return
+  const payload = {
+    name: form.value.name.trim(),
+    email: form.value.email.trim(),
+    subject: form.value.subject.trim(),
+    message: form.value.message.trim(),
+  }
+  if (!validate(payload)) return
   loading.value = true
   try {
-    await api.post('/contact', form.value)
+    await api.post('/contact', payload)
     status.value = { type: 'success', message: 'Your message has been sent successfully. Thank you for reaching out.' }
     form.value = { name: '', email: '', subject: '', message: '' }
     errors.value = {}
@@ -89,22 +99,22 @@ const submit = async () => {
           <form @submit.prevent="submit" class="space-y-5" novalidate>
             <div>
               <label class="field-label" for="name">Name</label>
-              <input id="name" v-model="form.name" type="text" class="field-input" :class="{ error: errors.name }" placeholder="Your name" />
+              <input id="name" v-model="form.name" type="text" maxlength="120" class="field-input" :class="{ error: errors.name }" placeholder="Your name" :disabled="loading" />
               <p v-if="errors.name" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.name) ? errors.name[0] : errors.name }}</p>
             </div>
             <div>
               <label class="field-label" for="email">Email</label>
-              <input id="email" v-model="form.email" type="email" class="field-input" :class="{ error: errors.email }" placeholder="your.email@example.com" />
+              <input id="email" v-model="form.email" type="email" maxlength="150" class="field-input" :class="{ error: errors.email }" placeholder="your.email@example.com" :disabled="loading" />
               <p v-if="errors.email" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.email) ? errors.email[0] : errors.email }}</p>
             </div>
             <div>
               <label class="field-label" for="subject">Subject</label>
-              <input id="subject" v-model="form.subject" type="text" class="field-input" :class="{ error: errors.subject }" placeholder="How can I help?" />
+              <input id="subject" v-model="form.subject" type="text" maxlength="200" class="field-input" :class="{ error: errors.subject }" placeholder="How can I help? (optional)" :disabled="loading" />
               <p v-if="errors.subject" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.subject) ? errors.subject[0] : errors.subject }}</p>
             </div>
             <div>
               <label class="field-label" for="message">Message</label>
-              <textarea id="message" v-model="form.message" rows="5" class="field-input resize-y" :class="{ error: errors.message }" placeholder="Tell me about your idea or project..."></textarea>
+              <textarea id="message" v-model="form.message" rows="5" minlength="10" maxlength="5000" class="field-input resize-y" :class="{ error: errors.message }" placeholder="Tell me about your idea or project..." :disabled="loading"></textarea>
               <p v-if="errors.message" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.message) ? errors.message[0] : errors.message }}</p>
             </div>
 
