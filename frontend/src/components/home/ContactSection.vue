@@ -53,10 +53,10 @@ const submit = async () => {
 </script>
 
 <template>
-  <section id="contact" class="section-pad bg-[#0b0d12]">
+  <section id="contact" class="section-pad site-section">
     <div class="container-shell">
       <div class="grid lg:grid-cols-2 gap-12 items-start">
-        <div>
+        <div class="reveal-on-scroll">
           <p class="section-label">Contact</p>
           <h2 class="section-title">Let's build something <span class="text-violet-400">great together</span>.</h2>
           <p class="section-desc mb-10">Have an idea, project, or opportunity? Send a message and I'll get back to you as soon as possible.</p>
@@ -95,7 +95,7 @@ const submit = async () => {
           </div>
         </div>
 
-        <div class="card-surface p-7 sm:p-8">
+        <div class="card-surface p-7 sm:p-8 reveal-on-scroll">
           <form @submit.prevent="submit" class="space-y-5" novalidate>
             <div>
               <label class="field-label" for="name">Name</label>

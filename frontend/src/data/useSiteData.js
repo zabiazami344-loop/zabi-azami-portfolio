@@ -38,7 +38,7 @@ export function useSiteData() {
       if (svc.status === 'fulfilled' && Array.isArray(svc.value.data?.data) && svc.value.data.data.length) {
         services.value = svc.value.data.data
       }
-      if (pr.status === 'fulfilled' && Array.isArray(pr.value.data?.data) && pr.value.data.data.length) {
+      if (pr.status === 'fulfilled' && Array.isArray(pr.value.data?.data)) {
         projects.value = pr.value.data.data.map(pj => ({
           id: pj.id,
           slug: pj.slug,

@@ -35,41 +35,7 @@ export const skillCategories = [
   { name: 'Other Interests', skills: ['AI Integration', 'Mobile App Development'] },
 ]
 
-export const projects = [
-  {
-    id: 1,
-    slug: 'project-placeholder-1',
-    title: 'Project Title',
-    description: 'Project details will be added here. This placeholder represents a future project showcase entry.',
-    image: null,
-    technologies: ['Vue.js', 'Laravel', 'MySQL'],
-    githubUrl: '',
-    liveUrl: '',
-    featured: true,
-  },
-  {
-    id: 2,
-    slug: 'project-placeholder-2',
-    title: 'Project Title',
-    description: 'Project details will be added here. This placeholder represents a future project showcase entry.',
-    image: null,
-    technologies: ['JavaScript', 'PHP', 'REST API'],
-    githubUrl: '',
-    liveUrl: '',
-    featured: false,
-  },
-  {
-    id: 3,
-    slug: 'project-placeholder-3',
-    title: 'Project Title',
-    description: 'Project details will be added here. This placeholder represents a future project showcase entry.',
-    image: null,
-    technologies: ['Vue.js', 'Tailwind CSS'],
-    githubUrl: '',
-    liveUrl: '',
-    featured: false,
-  },
-]
+export const projects = []
 
 export const services = [
   { title: 'Website Development', description: 'Modern, responsive websites built with clean code, strong performance, and a polished user experience.', icon: 'globe' },

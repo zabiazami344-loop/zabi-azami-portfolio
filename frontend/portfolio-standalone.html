@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08070c" />
+    <meta
+      name="description"
+      content="Zabi Azami — Full-Stack Developer building modern web and app experiences."
+    />
+    <title>Zabi Azami | Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#08070c',
+              violet: '#8b5cf6',
+              indigo: '#6366f1',
+            },
+            fontFamily: {
+              heading: ['Space Grotesk', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        scroll-padding-top: 6rem;
+        font-family: Inter, sans-serif;
+        background: #08070c;
+        color: #f5f3fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 10% 12%, rgba(139, 92, 246, .12), transparent 34rem),
+          radial-gradient(ellipse at 92% 38%, rgba(99, 102, 241, .09), transparent 34rem),
+          #08070c;
+      }
+      button, input, textarea { font: inherit; }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+      .glass {
+        border: 1px solid rgba(255,255,255,.09);
+        background: rgba(17,15,25,.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .site-header {
+        background: rgba(8,7,12,.56);
+        border-bottom: 1px solid transparent;
+        transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      }
+      .site-header.is-scrolled {
+        background: rgba(8,7,12,.9);
+        border-color: rgba(255,255,255,.08);
+        box-shadow: 0 12px 36px rgba(0,0,0,.2);
+      }
+      .nav-link { color: #aaa6b7; transition: color .18s ease; }
+      .nav-link:hover, .nav-link.is-active { color: #fff; }
+      .nav-link.is-active { text-shadow: 0 0 18px rgba(167,139,250,.45); }
+      .menu-panel[hidden] { display: none; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+        align-items: center;
+        gap: clamp(32px,5vw,68px);
+      }
+      .hero-name { font-size: clamp(4rem,8vw,6.6rem); line-height: .94; letter-spacing: -.075em; }
+      .text-gradient {
+        background: linear-gradient(110deg,#c4b5fd 0%,#8b5cf6 55%,#6366f1 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .code-window { box-shadow: 0 24px 70px rgba(0,0,0,.38); }
+      .code-line { min-height: 1.85em; }
+      .token-key { color: #c4b5fd; }
+      .token-string { color: #a7f3d0; }
+      .token-function { color: #93c5fd; }
+      .token-property { color: #e4dff0; }
+      .primary-button {
+        background: linear-gradient(115deg,#8b5cf6,#6366f1);
+        box-shadow: 0 8px 26px rgba(110,75,210,.24);
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      }
+      .primary-button:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(110,75,210,.34); filter: brightness(1.06); }
+      .outline-button { transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+      .outline-button:hover { transform: translateY(-2px); border-color: rgba(167,139,250,.55); background: rgba(139,92,246,.08); }
+      .service-mini, .surface-card {
+        border: 1px solid rgba(255,255,255,.08);
+        background: linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+      }
+      .surface-card { transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+      .surface-card:hover { transform: translateY(-5px); border-color: rgba(167,139,250,.32); box-shadow: 0 18px 42px rgba(0,0,0,.25),0 0 25px rgba(139,92,246,.07); }
+      .project-art {
+        background:
+          radial-gradient(circle at 75% 22%,rgba(196,181,253,.28),transparent 25%),
+          linear-gradient(135deg,rgba(99,102,241,.3),rgba(139,92,246,.08) 55%,rgba(15,14,24,.8));
+      }
+      .skill-track { height: 5px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.08); }
+      .skill-fill { width: 100%; height: 100%; transform: scaleX(0) !important; transform-origin: left; border-radius: inherit; background: linear-gradient(90deg,#8b5cf6,#6366f1); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+      .skill-fill.is-visible { transform: scaleX(var(--level)) !important; }
+      .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .field {
+        width: 100%;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: .75rem;
+        background: rgba(8,7,12,.72);
+        color: #f5f3fa;
+        outline: none;
+        transition: border-color .18s ease, box-shadow .18s ease;
+      }
+      .field:focus { border-color: rgba(167,139,250,.72); box-shadow: 0 0 0 3px rgba(139,92,246,.14); }
+      .field::placeholder { color: #777285; }
+      .social-placeholder { color: #8e899b; cursor: default; }
+      #show-more-projects { display: none; }
+      #skill-tabs { display: none; }
+      section[id] { scroll-margin-top: 6rem; }
+      @media (max-width: 900px) {
+        .hero-grid { max-width: 720px; margin-inline: auto; grid-template-columns: minmax(0,1fr); gap: 34px; }
+        .hero-copy { max-width: 720px; }
+        .code-wrap { width: min(100%,680px); justify-self: center; }
+      }
+      @media (max-width: 640px) {
+        .shell { width: min(100% - 32px,560px); }
+        .hero-name { font-size: clamp(3rem,12vw,4rem); }
+        .hero-grid { gap: 24px; }
+        .hero-copy > p:first-child { margin-bottom: .75rem !important; }
+        .hero-name { margin-bottom: 1rem !important; }
+        .hero-buttons { gap: .5rem; margin-top: 1rem !important; }
+        .code-body { min-height: 150px !important; gap: 10px; padding: 14px 12px !important; }
+        .code-body pre { font-size: 10px !important; }
+        .code-footer { align-items: flex-start !important; flex-direction: column; padding: 14px !important; }
+        .hero-services { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 1.5rem !important; gap: .4rem; }
+        .hero-services > a { gap: .5rem; padding: .625rem; }
+        .scroll-hint { display: none !important; }
+        .section-space { padding-block: 3rem !important; }
+        .section-space .mb-10 { margin-bottom: 1.25rem !important; }
+        .section-space .mb-8 { margin-bottom: 1.25rem !important; }
+        .section-space > .shell > .grid { gap: 1rem !important; }
+        .about-photo { aspect-ratio: 16 / 10 !important; max-width: 100%; }
+        #skill-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; margin-bottom: 1rem; }
+        #skill-tabs button { min-height: 44px; padding-inline: .5rem; font-size: 11px; }
+        #skill-tabs button[aria-pressed="true"] { border-color: rgba(196,181,253,.3); background: rgba(167,139,250,.1); color: #ede9fe; }
+        #skill-tabs button[aria-pressed="false"] { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.02); color: #a1a1aa; }
+        .skill-card:not(.is-mobile-active) { display: none !important; }
+        .skills-intro { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .skill-card .skill-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem .875rem; margin-top: .75rem; }
+        .skill-card .skill-list > :not(:first-child) { margin-top: 0 !important; }
+        .skill-card .skill-list > div > div:first-child { margin-bottom: .25rem !important; }
+        .skill-track { height: 3px; }
+        .mobile-code-extra { display: none !important; }
+        .project-filters { width: 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+        .project-filters::-webkit-scrollbar { display: none; }
+        .filter-button { min-height: 44px; flex: 0 0 auto; }
+        .project-art { height: 9rem !important; }
+        .project-card > .p-5 { padding: 1rem !important; }
+        .project-card > .p-5 > h3 { font-size: 1rem; }
+        .project-card > .p-5 > p { margin-top: .375rem; font-size: 12px; line-height: 1.45; }
+        .project-card > .p-5 > div { margin-top: .75rem; }
+        .project-card > .p-5 > a { margin-top: .75rem; }
+        .project-card-extra { display: none; }
+        .show-all-projects .project-card-extra { display: block; }
+        #show-more-projects { display: flex; }
+        .service-card { display: grid; grid-template-columns: 2.25rem minmax(0,1fr); column-gap: .75rem; row-gap: .25rem; padding: .75rem; }
+        .service-icon { grid-column: 1; grid-row: 1 / span 2; width: 2.25rem; height: 2.25rem; }
+        .service-card h3 { grid-column: 2; align-self: end; margin-top: 0 !important; font-size: 1rem; }
+        .service-description { grid-column: 2; margin-top: 0 !important; line-height: 1.45; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+        .service-learn-more { display: none !important; }
+        .contact-info-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+        .contact-info-list > div { flex-direction: column; align-items: center; gap: .5rem; margin-top: 0 !important; text-align: center; }
+        .contact-info-list .contact-icon { width: 2.5rem; height: 2.5rem; }
+        .contact-info-list p:last-child { display: none; }
+        .contact-intro { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        #contact-form > label { margin-bottom: .75rem !important; }
+        #contact-form > label:nth-of-type(3) { margin-bottom: .75rem !important; }
+        footer .shell { gap: .5rem; }
+        .social-links { flex-wrap: nowrap; justify-content: center; gap: .5rem; }
+        .social-links a { display: grid; min-width: 44px; min-height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; background: rgba(255,255,255,.03); padding-inline: .75rem; }
+        .social-label-mobile { display: inline !important; }
+        .social-label-desktop { display: none !important; }
+      }
+      @media (max-width: 380px) {
+        .shell { width: calc(100% - 28px); }
+        .hero-name { font-size: 3rem; }
+        .code-body pre { font-size: 9px !important; }
+      }
+      @media (max-width: 360px) {
+        .hero-buttons > * { width: 100%; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        .reveal { opacity: 1; transform: none; }
+        .skill-fill { transform: scaleX(var(--level)) !important; }
+      }
+    </style>
+  </head>
+  <body class="font-body antialiased">
+    <header id="site-header" class="site-header glass fixed inset-x-0 top-0 z-50">
+      <div class="shell flex min-h-[72px] items-center justify-between gap-5">
+        <a href="#home" class="flex shrink-0 items-center gap-3" aria-label="Zabi Azami home">
+          <span class="grid h-10 w-10 place-items-center rounded-xl border border-violet-300/30 bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-violet-900/30">ZA</span>
+          <span class="font-heading text-xs font-bold tracking-[.18em] text-white">ZABI AZAMI</span>
+        </a>
+        <nav class="hidden items-center gap-6 text-xs md:flex" aria-label="Main navigation">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#contact">Contact</a>
+          <a class="primary-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-white" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button id="menu-toggle" class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[.03] text-white md:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+          <svg id="menu-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <nav id="mobile-menu" class="menu-panel shell hidden flex flex-col gap-1 border-t border-white/[.08] py-3 text-sm md:hidden" aria-label="Mobile navigation" hidden>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#home">Home</a>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#about">About</a>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#skills">Skills</a>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#projects">Projects</a>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#services">Services</a>
+        <a class="nav-link rounded-lg px-3 py-2.5" href="#contact">Contact</a>
+        <a class="primary-button mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold text-white" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="relative overflow-hidden pb-8 pt-24 sm:pb-12 sm:pt-36">
+        <div class="pointer-events-none absolute -left-40 top-28 h-96 w-96 rounded-full bg-violet-700/15 blur-[110px]"></div>
+        <div class="pointer-events-none absolute -right-36 top-48 h-96 w-96 rounded-full bg-indigo-600/10 blur-[120px]"></div>
+        <div class="shell relative">
+          <div class="hero-grid">
+            <div class="hero-copy reveal">
+              <p class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-violet-300/15 bg-violet-400/[.06] px-3 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-violet-200">
+                <span class="h-px w-5 bg-violet-300"></span> Full-Stack Developer
+              </p>
+              <h1 class="hero-name mb-5 font-heading font-semibold">
+                <span class="block text-white">Zabi</span>
+                <span class="text-gradient block">Azami</span>
+              </h1>
+              <p class="mb-3 text-base font-semibold leading-relaxed text-zinc-100 sm:text-lg">Full-Stack Developer | Web &amp; App Developer</p>
+              <p class="max-w-xl text-sm leading-7 text-zinc-400 sm:text-[15px]">I'm passionate about creating modern websites, applications, and intelligent digital solutions.</p>
+              <div class="hero-buttons mt-6 flex flex-wrap gap-3 sm:mt-7">
+                <a class="primary-button inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white" href="#projects">Explore My Work <span class="text-lg" aria-hidden="true">→</span></a>
+                <a class="outline-button inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/15 bg-white/[.02] px-5 text-sm font-semibold text-zinc-100" href="#contact">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Contact Me
+                </a>
+              </div>
+            </div>
+
+            <div class="code-wrap reveal">
+              <article class="code-window overflow-hidden rounded-2xl border border-violet-200/15 bg-[#100f18]/95">
+                <div class="grid h-12 grid-cols-[1fr_auto_1fr] items-center border-b border-white/[.07] bg-white/[.02] px-4">
+                  <div class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-[#ff625a]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#ffc04d]"></i><i class="h-2.5 w-2.5 rounded-full bg-[#31c85a]"></i></div>
+                  <span class="font-mono text-[11px] text-zinc-200">portfolio.js</span>
+                  <span class="justify-self-end font-mono text-[10px] text-zinc-500">JavaScript</span>
+                </div>
+                <div class="code-body flex min-h-[260px] gap-4 px-4 py-5 sm:gap-5 sm:px-5">
+                  <div class="flex shrink-0 flex-col text-right font-mono text-[10px] leading-[1.9] text-zinc-600" aria-hidden="true">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="mobile-code-extra">8</span><span class="mobile-code-extra">9</span><span class="mobile-code-extra">10</span>
+                  </div>
+                  <pre class="m-0 min-w-0 overflow-x-auto font-mono text-[11px] leading-[1.9] text-zinc-300"><code><span class="token-key">const</span> developer = {
+  <span class="token-property">name</span>: <span class="token-string">'Zabi Azami'</span>,
+  <span class="token-property">role</span>: <span class="token-string">'Full-Stack Developer'</span>,
+  <span class="token-property">focus</span>: [<span class="token-string">'Web'</span>, <span class="token-string">'Apps'</span>, <span class="token-string">'AI'</span>],
+  <span class="token-property">mindset</span>: <span class="token-string">'Build with purpose'</span>
+}
+
+<span class="mobile-code-extra"><span class="token-key">function</span> <span class="token-function">buildIdea</span>(idea) {
+  <span class="token-key">return</span> <span class="token-string">`Digital Reality: ${idea}`</span>
+}</span></code></pre>
+                </div>
+                <div class="code-footer flex min-h-[58px] items-center justify-between gap-3 border-t border-white/[.07] px-4">
+                  <div class="flex flex-wrap gap-2">
+                    <span class="rounded-md border border-violet-300/15 bg-violet-400/[.06] px-2 py-1 text-[10px] font-medium text-violet-200">Vue 3</span>
+                    <span class="rounded-md border border-violet-300/15 bg-violet-400/[.06] px-2 py-1 text-[10px] font-medium text-violet-200">Laravel</span>
+                    <span class="rounded-md border border-violet-300/15 bg-violet-400/[.06] px-2 py-1 text-[10px] font-medium text-violet-200">MySQL</span>
+                  </div>
+                  <span class="inline-flex shrink-0 items-center gap-2 text-[10px] text-emerald-300"><i class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></i>Available for projects</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-services mt-8 grid grid-cols-3 gap-3 border-t border-white/[.08] pt-5 sm:mt-14 sm:gap-4">
+            <a class="service-mini flex items-center gap-3 rounded-xl p-3 transition hover:border-violet-300/25 sm:p-4" href="#services">
+              <span class="font-mono text-[10px] text-violet-300">01</span><span><strong class="block text-xs font-semibold text-zinc-100">Web</strong><small class="mt-1 block text-[10px] text-zinc-500">Modern websites</small></span>
+            </a>
+            <a class="service-mini flex items-center gap-3 rounded-xl p-3 transition hover:border-violet-300/25 sm:p-4" href="#services">
+              <span class="font-mono text-[10px] text-violet-300">02</span><span><strong class="block text-xs font-semibold text-zinc-100">Apps</strong><small class="mt-1 block text-[10px] text-zinc-500">Web &amp; mobile</small></span>
+            </a>
+            <a class="service-mini flex items-center gap-3 rounded-xl p-3 transition hover:border-violet-300/25 sm:p-4" href="#services">
+              <span class="font-mono text-[10px] text-violet-300">03</span><span><strong class="block text-xs font-semibold text-zinc-100">AI</strong><small class="mt-1 block text-[10px] text-zinc-500">Purposeful solutions</small></span>
+            </a>
+          </div>
+          <button class="scroll-hint mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs text-zinc-400 transition hover:text-violet-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400" type="button" data-scroll="#about">
+            Scroll to explore <span class="animate-bounce text-violet-300" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="about" class="section-space border-t border-white/[.04] py-12 sm:py-28">
+        <div class="shell">
+          <div class="reveal mb-10">
+            <p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-violet-300">About Me</p>
+            <h2 class="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl">Turning ideas into real digital products.</h2>
+          </div>
+          <div class="grid items-center gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+            <div class="reveal">
+              <div class="about-photo relative mx-auto grid aspect-[4/4.2] w-full max-w-sm place-items-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950/70 via-[#171326] to-indigo-950/50">
+                <div class="absolute -left-12 top-8 h-48 w-48 rounded-full bg-violet-500/20 blur-3xl"></div>
+                <div class="absolute -bottom-12 right-0 h-52 w-52 rounded-full bg-indigo-500/20 blur-3xl"></div>
+                <div class="relative grid h-36 w-36 place-items-center rounded-[2rem] border border-violet-200/20 bg-white/[.05] font-heading text-5xl font-semibold tracking-[-.08em] text-violet-100 shadow-2xl shadow-violet-950/40">ZA</div>
+                <span class="absolute bottom-5 left-5 rounded-full border border-white/10 bg-black/30 px-3 py-1.5 font-mono text-[10px] text-zinc-300">Photo placeholder</span>
+              </div>
+            </div>
+            <div class="reveal">
+              <p class="text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">I'm a Full-Stack Developer passionate about building modern websites, web applications, mobile applications, and AI-powered digital solutions. I enjoy transforming creative ideas into functional, scalable, and user-friendly digital products.</p>
+              <p class="mt-4 text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">I work across the full development stack, from crafting responsive user interfaces to building backend systems, APIs, and database-driven applications.</p>
+              <div class="mt-6 grid grid-cols-3 gap-2 border-t border-white/[.08] pt-5 sm:mt-8 sm:gap-5 sm:pt-6">
+                <div><strong class="block font-heading text-2xl font-semibold text-white sm:text-3xl">5+</strong><span class="mt-1 block text-[10px] leading-5 text-zinc-500 sm:text-xs">Years Experience</span></div>
+                <div><strong class="block font-heading text-2xl font-semibold text-white sm:text-3xl">50+</strong><span class="mt-1 block text-[10px] leading-5 text-zinc-500 sm:text-xs">Projects</span></div>
+                <div><strong class="block font-heading text-2xl font-semibold text-white sm:text-3xl">30+</strong><span class="mt-1 block text-[10px] leading-5 text-zinc-500 sm:text-xs">Happy Clients</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-space border-t border-white/[.04] bg-white/[.012] py-12 sm:py-28">
+        <div class="shell">
+          <div class="reveal mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div><p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-violet-300">Skills &amp; Technologies</p><h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Tools I build with.</h2></div>
+            <p class="skills-intro max-w-md text-sm leading-6 text-zinc-500">A practical toolkit for creating responsive interfaces and reliable digital products. Adjust the visual bars to match your current proficiency.</p>
+          </div>
+          <div id="skill-tabs" class="skill-tabs" role="group" aria-label="Choose a skill group">
+            <button type="button" class="rounded-lg border transition" data-skill-tab="frontend" aria-controls="skill-frontend" aria-pressed="true">Frontend</button>
+            <button type="button" class="rounded-lg border transition" data-skill-tab="backend" aria-controls="skill-backend" aria-pressed="false">Backend</button>
+            <button type="button" class="rounded-lg border transition" data-skill-tab="database" aria-controls="skill-database" aria-pressed="false">Database</button>
+            <button type="button" class="rounded-lg border transition" data-skill-tab="tools" aria-controls="skill-tools" aria-pressed="false">Tools</button>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <article id="skill-frontend" class="skill-card is-mobile-active surface-card reveal rounded-2xl p-4 sm:p-5">
+              <h3 class="font-heading text-base font-semibold">Frontend</h3>
+              <div class="skill-list mt-4 space-y-3 sm:mt-5 sm:space-y-4">
+                <div><div class="mb-2 flex justify-between text-xs"><span>HTML &amp; CSS</span><span class="text-zinc-500">UI</span></div><div class="skill-track"><div class="skill-fill" style="--level:.9;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>JavaScript</span><span class="text-zinc-500">UI</span></div><div class="skill-track"><div class="skill-fill" style="--level:.82;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Vue 3</span><span class="text-zinc-500">UI</span></div><div class="skill-track"><div class="skill-fill" style="--level:.8;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>React</span><span class="text-zinc-500">UI</span></div><div class="skill-track"><div class="skill-fill" style="--level:.68;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Tailwind CSS</span><span class="text-zinc-500">UI</span></div><div class="skill-track"><div class="skill-fill" style="--level:.84;transform:scaleX(var(--level))"></div></div></div>
+              </div>
+            </article>
+            <article id="skill-backend" class="skill-card surface-card reveal rounded-2xl p-4 sm:p-5">
+              <h3 class="font-heading text-base font-semibold">Backend</h3>
+              <div class="skill-list mt-4 space-y-3 sm:mt-5 sm:space-y-4">
+                <div><div class="mb-2 flex justify-between text-xs"><span>PHP</span><span class="text-zinc-500">API</span></div><div class="skill-track"><div class="skill-fill" style="--level:.82;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Laravel</span><span class="text-zinc-500">API</span></div><div class="skill-track"><div class="skill-fill" style="--level:.8;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Node.js</span><span class="text-zinc-500">API</span></div><div class="skill-track"><div class="skill-fill" style="--level:.68;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Python</span><span class="text-zinc-500">API</span></div><div class="skill-track"><div class="skill-fill" style="--level:.62;transform:scaleX(var(--level))"></div></div></div>
+              </div>
+            </article>
+            <article id="skill-database" class="skill-card surface-card reveal rounded-2xl p-4 sm:p-5">
+              <h3 class="font-heading text-base font-semibold">Database</h3>
+              <div class="skill-list mt-4 space-y-3 sm:mt-5 sm:space-y-4">
+                <div><div class="mb-2 flex justify-between text-xs"><span>MySQL</span><span class="text-zinc-500">Data</span></div><div class="skill-track"><div class="skill-fill" style="--level:.82;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>MongoDB</span><span class="text-zinc-500">Data</span></div><div class="skill-track"><div class="skill-fill" style="--level:.65;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>PostgreSQL</span><span class="text-zinc-500">Data</span></div><div class="skill-track"><div class="skill-fill" style="--level:.66;transform:scaleX(var(--level))"></div></div></div>
+              </div>
+            </article>
+            <article id="skill-tools" class="skill-card surface-card reveal rounded-2xl p-4 sm:p-5">
+              <h3 class="font-heading text-base font-semibold">Tools</h3>
+              <div class="skill-list mt-4 space-y-3 sm:mt-5 sm:space-y-4">
+                <div><div class="mb-2 flex justify-between text-xs"><span>Git</span><span class="text-zinc-500">Build</span></div><div class="skill-track"><div class="skill-fill" style="--level:.82;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Docker</span><span class="text-zinc-500">Build</span></div><div class="skill-track"><div class="skill-fill" style="--level:.6;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>Figma</span><span class="text-zinc-500">Build</span></div><div class="skill-track"><div class="skill-fill" style="--level:.62;transform:scaleX(var(--level))"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-xs"><span>VS Code</span><span class="text-zinc-500">Build</span></div><div class="skill-track"><div class="skill-fill" style="--level:.9;transform:scaleX(var(--level))"></div></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-space border-t border-white/[.04] py-12 sm:py-28">
+        <div class="shell">
+          <div class="reveal mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div><p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-violet-300">Featured Projects</p><h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Selected work &amp; experiments.</h2></div>
+            <div class="project-filters flex flex-nowrap gap-2 overflow-x-auto whitespace-nowrap sm:w-auto sm:flex-wrap sm:overflow-visible" role="group" aria-label="Filter projects">
+              <button class="filter-button rounded-full border border-violet-300/30 bg-violet-400/10 px-4 py-2 text-xs text-violet-100" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 hover:border-white/20" data-filter="web" aria-pressed="false">Web</button>
+              <button class="filter-button rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 hover:border-white/20" data-filter="apps" aria-pressed="false">Apps</button>
+              <button class="filter-button rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-400 hover:border-white/20" data-filter="ai" aria-pressed="false">AI</button>
+            </div>
+          </div>
+          <p class="reveal mb-6 text-xs text-zinc-500">Project cards are placeholders—replace them with verified project details before publishing.</p>
+          <div id="project-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="project-card surface-card reveal overflow-hidden rounded-2xl" data-category="web">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">01</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">WEB</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a concise description of a real website project.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card surface-card reveal overflow-hidden rounded-2xl" data-category="apps">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">02</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">APPS</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a short overview of a real app or product.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card surface-card reveal overflow-hidden rounded-2xl" data-category="ai">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">03</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">AI</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a brief summary of a real AI integration.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card project-card-extra surface-card reveal overflow-hidden rounded-2xl" data-category="web">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">04</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">WEB</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a concise description of a real website project.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card project-card-extra surface-card reveal overflow-hidden rounded-2xl" data-category="apps">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">05</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">APPS</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a short overview of a real app or product.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card project-card-extra surface-card reveal overflow-hidden rounded-2xl" data-category="ai">
+              <div class="project-art relative grid h-44 place-items-center border-b border-white/[.06]"><span class="font-mono text-4xl text-white/20">06</span><span class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[10px] text-violet-100">AI</span></div>
+              <div class="p-5"><h3 class="font-heading text-lg font-semibold">Project title goes here</h3><p class="mt-2 text-sm leading-6 text-zinc-500">Add a brief summary of a real AI integration.</p><div class="mt-4 flex flex-wrap gap-2"><span class="tag">Vue 3</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div><a class="mt-5 inline-flex text-xs font-semibold text-violet-300 hover:text-violet-200" href="#contact">View Project <span class="ml-1" aria-hidden="true">→</span></a></div>
+            </article>
+          </div>
+          <button id="show-more-projects" class="mx-auto mt-6 min-h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.03] px-5 text-sm font-medium text-zinc-200 transition hover:border-violet-300/30 hover:bg-violet-400/[.06]" type="button" aria-expanded="false">Show More Projects</button>
+        </div>
+      </section>
+
+      <section id="services" class="section-space border-y border-white/[.04] bg-white/[.012] py-12 sm:py-28">
+        <div class="shell">
+          <div class="reveal mb-10"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-violet-300">What I Do</p><h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Digital work, built with purpose.</h2></div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <article class="service-card surface-card reveal rounded-2xl p-4 sm:p-7">
+              <span class="service-icon grid h-10 w-10 place-items-center rounded-xl border border-violet-300/15 bg-violet-400/[.08] text-violet-200 sm:h-12 sm:w-12"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+              <h3 class="mt-4 font-heading text-lg font-semibold sm:mt-5 sm:text-xl">Web Development</h3><p class="service-description mt-2 text-xs leading-6 text-zinc-500 sm:mt-3 sm:text-sm sm:leading-7">Modern, responsive websites and web applications built around real user needs.</p><a class="service-learn-more mt-5 inline-flex text-xs font-semibold text-violet-300" href="#contact">Learn More <span class="ml-1" aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-card surface-card reveal rounded-2xl p-4 sm:p-7">
+              <span class="service-icon grid h-10 w-10 place-items-center rounded-xl border border-violet-300/15 bg-violet-400/[.08] text-violet-200 sm:h-12 sm:w-12"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+              <h3 class="mt-4 font-heading text-lg font-semibold sm:mt-5 sm:text-xl">App Development</h3><p class="service-description mt-2 text-xs leading-6 text-zinc-500 sm:mt-3 sm:text-sm sm:leading-7">Practical web and mobile app experiences designed for clarity and performance.</p><a class="service-learn-more mt-5 inline-flex text-xs font-semibold text-violet-300" href="#contact">Learn More <span class="ml-1" aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-card surface-card reveal rounded-2xl p-4 sm:p-7">
+              <span class="service-icon grid h-10 w-10 place-items-center rounded-xl border border-violet-300/15 bg-violet-400/[.08] text-violet-200 sm:h-12 sm:w-12"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 3.5 8v8L12 21l8.5-5V8L12 3Z"/><path d="m8 10 4-2 4 2v4l-4 2-4-2v-4Zm4-2v8m-4-6 8 4m0-4-8 4"/></svg></span>
+              <h3 class="mt-4 font-heading text-lg font-semibold sm:mt-5 sm:text-xl">AI Solutions</h3><p class="service-description mt-2 text-xs leading-6 text-zinc-500 sm:mt-3 sm:text-sm sm:leading-7">Useful AI integrations that support products and improve digital workflows.</p><a class="service-learn-more mt-5 inline-flex text-xs font-semibold text-violet-300" href="#contact">Learn More <span class="ml-1" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-space py-12 sm:py-28">
+        <div class="shell">
+          <div class="reveal mb-10"><p class="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-violet-300">Get In Touch</p><h2 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Let's work together.</h2></div>
+          <div class="grid gap-10 md:grid-cols-2 md:gap-16">
+            <div class="reveal">
+              <p class="contact-intro max-w-md text-sm leading-7 text-zinc-400 sm:text-base">Have an idea, project, or opportunity? Send a message and let's talk about building something useful.</p>
+              <div class="contact-info-list mt-6 space-y-5 sm:mt-8">
+                <div class="flex items-start gap-4"><span class="contact-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[.03] text-violet-200" aria-hidden="true">✉</span><div><p class="text-xs text-zinc-500">Email</p><p class="mt-1 text-sm text-zinc-200">Add your public email address</p></div></div>
+                <div class="flex items-start gap-4"><span class="contact-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[.03] text-violet-200" aria-hidden="true">☎</span><div><p class="text-xs text-zinc-500">Phone</p><p class="mt-1 text-sm text-zinc-200">Add a public phone number (optional)</p></div></div>
+                <div class="flex items-start gap-4"><span class="contact-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[.03] text-violet-200" aria-hidden="true">⌖</span><div><p class="text-xs text-zinc-500">Location</p><p class="mt-1 text-sm text-zinc-200">Add your city and country (optional)</p></div></div>
+              </div>
+            </div>
+            <form id="contact-form" class="reveal rounded-2xl border border-white/[.08] bg-white/[.025] p-5 sm:p-7">
+              <label class="mb-4 block text-xs font-medium text-zinc-300">Name<input class="field mt-2 px-4 py-3 text-sm" name="name" autocomplete="name" placeholder="Your name" required /></label>
+              <label class="mb-4 block text-xs font-medium text-zinc-300">Email<input class="field mt-2 px-4 py-3 text-sm" type="email" name="email" autocomplete="email" placeholder="you@example.com" required /></label>
+              <label class="mb-5 block text-xs font-medium text-zinc-300">Message<textarea class="field mt-2 min-h-24 resize-y px-4 py-3 text-sm sm:min-h-32" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea></label>
+              <button class="primary-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white" type="submit">Send Message <span aria-hidden="true">→</span></button>
+              <p id="form-status" class="mt-3 min-h-5 text-xs text-zinc-400" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/[.07] bg-black/20 py-6 sm:py-8">
+      <div class="shell flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-left">
+        <div><a href="#home" class="font-heading text-sm font-bold tracking-[.16em]">ZABI AZAMI</a><p class="mt-2 max-w-sm text-xs leading-5 text-zinc-500">Building ideas into thoughtful digital experiences.</p></div>
+        <nav class="social-links flex flex-nowrap items-center justify-center gap-2 text-xs sm:flex-wrap sm:justify-start sm:gap-4" aria-label="Social profiles">
+          <a class="social-placeholder" href="#contact" aria-label="GitHub profile placeholder"><span class="social-label-mobile" aria-hidden="true">GH</span><span class="social-label-desktop">GitHub</span></a>
+          <a class="social-placeholder" href="#contact" aria-label="LinkedIn profile placeholder"><span class="social-label-mobile" aria-hidden="true">in</span><span class="social-label-desktop">LinkedIn</span></a>
+          <a class="social-placeholder" href="#contact" aria-label="Twitter profile placeholder"><span class="social-label-mobile" aria-hidden="true">X</span><span class="social-label-desktop">Twitter</span></a>
+          <a class="social-placeholder" href="#contact" aria-label="Instagram profile placeholder"><span class="social-label-mobile" aria-hidden="true">IG</span><span class="social-label-desktop">Instagram</span></a>
+        </nav>
+        <p class="text-[11px] text-zinc-600">© <span id="year"></span> Zabi Azami. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <style>
+      .tag { border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: .3rem .55rem; color: #aaa5b7; font-size: 10px; }
+      .filter-button { transition: border-color .18s ease, background .18s ease, color .18s ease; }
+      .filter-button[aria-pressed="true"] { border-color: rgba(196,181,253,.38); background: rgba(139,92,246,.12); color: #ede9fe; }
+      .project-card[hidden] { display: none; }
+    </style>
+    <script>
+      (() => {
+        const header = document.querySelector('#site-header')
+        const menuToggle = document.querySelector('#menu-toggle')
+        const mobileMenu = document.querySelector('#mobile-menu')
+        const menuIcon = document.querySelector('#menu-icon')
+        const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')]
+        const sectionIds = ['home', 'about', 'skills', 'projects', 'services', 'contact']
+        const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean)
+
+        document.querySelector('#year').textContent = new Date().getFullYear()
+
+        const closeMenu = () => {
+          mobileMenu.hidden = true
+          mobileMenu.classList.add('hidden')
+          menuToggle.setAttribute('aria-expanded', 'false')
+          menuToggle.setAttribute('aria-label', 'Open navigation menu')
+          menuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16"/>'
+        }
+
+        menuToggle.addEventListener('click', () => {
+          const opening = mobileMenu.hidden
+          mobileMenu.hidden = !opening
+          mobileMenu.classList.toggle('hidden', !opening)
+          menuToggle.setAttribute('aria-expanded', String(opening))
+          menuToggle.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu')
+          menuIcon.innerHTML = opening
+            ? '<path d="m6 6 12 12M18 6 6 18"/>'
+            : '<path d="M4 7h16M4 12h16M4 17h16"/>'
+        })
+
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !mobileMenu.hidden) menuToggle.click()
+        })
+
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu))
+
+        const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24)
+        updateHeader()
+        window.addEventListener('scroll', updateHeader, { passive: true })
+
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('is-visible')
+            revealObserver.unobserve(entry.target)
+          })
+        }, { threshold: 0.12 })
+        document.querySelectorAll('.reveal, .skill-fill').forEach(element => revealObserver.observe(element))
+
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return
+            const activeId = entry.target.id
+            navLinks.forEach(link => {
+              const isActive = link.getAttribute('href') === `#${activeId}`
+              link.classList.toggle('is-active', isActive)
+              if (isActive) link.setAttribute('aria-current', 'location')
+              else link.removeAttribute('aria-current')
+            })
+          })
+        }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 })
+        sections.forEach(section => sectionObserver.observe(section))
+
+        document.querySelectorAll('[data-scroll]').forEach(button => {
+          button.addEventListener('click', () => document.querySelector(button.dataset.scroll)?.scrollIntoView({ behavior: 'smooth' }))
+        })
+
+        const skillTabs = document.querySelectorAll('[data-skill-tab]')
+        const skillCards = document.querySelectorAll('.skill-card')
+        skillTabs.forEach(button => {
+          button.addEventListener('click', () => {
+            const selectedSkill = button.dataset.skillTab
+            skillTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)))
+            skillCards.forEach(card => card.classList.toggle('is-mobile-active', card.id === `skill-${selectedSkill}`))
+          })
+        })
+
+        const filterButtons = document.querySelectorAll('.filter-button')
+        const projectCards = document.querySelectorAll('.project-card')
+        const projectGrid = document.querySelector('#project-grid')
+        const showMoreButton = document.querySelector('#show-more-projects')
+
+        const updateProjectVisibility = () => {
+          const isMobile = window.innerWidth <= 640
+          if (!isMobile) projectGrid.classList.remove('show-all-projects')
+          const expanded = projectGrid.classList.contains('show-all-projects')
+          showMoreButton.hidden = !isMobile
+          showMoreButton.textContent = expanded ? 'Show Less Projects' : 'Show More Projects'
+          showMoreButton.setAttribute('aria-expanded', String(expanded))
+        }
+
+        updateProjectVisibility()
+        window.addEventListener('resize', updateProjectVisibility, { passive: true })
+        showMoreButton.addEventListener('click', () => {
+          projectGrid.classList.toggle('show-all-projects')
+          updateProjectVisibility()
+        })
+
+        filterButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            const filter = button.dataset.filter
+            filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+            projectCards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.category !== filter })
+          })
+        })
+
+        document.querySelector('#contact-form').addEventListener('submit', event => {
+          event.preventDefault()
+          document.querySelector('#form-status').textContent =
+            'The form is ready for an email or backend integration. Add your contact endpoint to enable delivery.'
+        })
+      })()
+    </script>
+  </body>
+</html>

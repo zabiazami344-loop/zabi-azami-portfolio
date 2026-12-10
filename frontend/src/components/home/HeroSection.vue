@@ -1,103 +1,133 @@
 <script setup>
-import { ArrowRight, Mail, ChevronDown } from '@lucide/vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { ArrowRight, ChevronDown, Mail } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
+
 const { profile } = useSiteData()
+const typedCode = ref('')
+let typingTimer
+
+const code = [
+  'const developer = {',
+  "  name: 'Zabi Azami',",
+  "  role: 'Full-Stack Developer',",
+  "  focus: ['Web', 'Apps', 'AI'],",
+  "  mindset: 'Build with purpose'",
+  '}',
+  '',
+  'function buildIdea(idea) {',
+  '  return `Digital Reality: ${idea}`',
+  '}',
+].join('\n')
+
+const highlightedCode = computed(() => {
+  const escaped = typedCode.value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+
+  return escaped.replace(
+    /(['"][^'"\n]*['"]|`[^`]*`)|\b(const|function|return)\b|\b(developer|buildIdea)\b|\b(name|role|focus|mindset)\b|\bidea\b/g,
+    (token, stringToken, keywordToken, functionToken, propertyToken) => {
+      if (stringToken) return `<span class="token-string">${token}</span>`
+      if (keywordToken) return `<span class="token-keyword">${token}</span>`
+      if (functionToken) return `<span class="token-name">${token}</span>`
+      if (propertyToken) return `<span class="token-property">${token}</span>`
+      return `<span class="token-parameter">${token}</span>`
+    },
+  )
+})
 
 const scrollTo = (id) => {
-  const el = document.querySelector(id)
-  if (el) el.scrollIntoView({ behavior: 'smooth' })
+  document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
 }
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typedCode.value = code
+    return
+  }
+
+  let position = 0
+  const typeNextCharacter = () => {
+    position += 1
+    typedCode.value = code.slice(0, position)
+    if (position < code.length) typingTimer = window.setTimeout(typeNextCharacter, 22)
+  }
+
+  typingTimer = window.setTimeout(typeNextCharacter, 420)
+})
+
+onUnmounted(() => window.clearTimeout(typingTimer))
 </script>
 
 <template>
-  <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-20">
-    <div class="absolute inset-0 bg-[#07080b]"></div>
-    <div class="absolute top-[-10%] left-[-5%] w-[520px] h-[520px] rounded-full bg-violet-600/20 blur-[120px] pointer-events-none"></div>
-    <div class="absolute bottom-[5%] right-[-5%] w-[420px] h-[420px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"></div>
-    <div class="absolute top-[25%] right-[15%] w-[260px] h-[260px] rounded-full bg-indigo-500/10 blur-[90px] pointer-events-none"></div>
-    <div class="absolute inset-0 opacity-[0.08]" style="background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 72px 72px;"></div>
+  <section id="home" class="hero-section">
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
 
-    <div class="container-shell relative z-10 grid lg:grid-cols-2 gap-14 items-center py-16">
-      <div>
-        <p class="section-label">Full-Stack Developer</p>
-        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] leading-[0.95] mb-6">
-          <span class="block text-white">ZABI</span>
-          <span class="block bg-gradient-to-r from-violet-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent">AZAMI</span>
-        </h1>
-        <p class="text-lg sm:text-xl text-zinc-300 font-medium mb-5 max-w-xl">{{ profile.title }}</p>
-        <p class="text-base sm:text-lg text-zinc-400 leading-8 max-w-xl mb-10">{{ profile.intro }}</p>
+    <div class="container-shell hero-content">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span></span> Full-Stack Developer</p>
+          <h1 class="hero-title">
+            <span>Zabi</span>
+            <span class="hero-title-accent">Azami</span>
+          </h1>
+          <p class="hero-subtitle">{{ profile.title }}</p>
+          <p class="hero-description">{{ profile.intro }}</p>
 
-        <div class="flex flex-wrap items-center gap-4 mb-12">
-          <button class="btn-primary" @click="scrollTo('#projects')">
-            Explore My Work
-            <ArrowRight :size="18" />
-          </button>
-          <button class="btn-secondary" @click="scrollTo('#contact')">
-            <Mail :size="18" />
-            Contact Me
-          </button>
+          <div class="hero-actions">
+            <button class="btn-primary" @click="scrollTo('#projects')">
+              Explore My Work <ArrowRight :size="18" />
+            </button>
+            <button class="btn-secondary" @click="scrollTo('#contact')">
+              <Mail :size="17" /> Contact Me
+            </button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap gap-8">
-          <div>
-            <p class="text-2xl font-bold text-white">Web</p>
-            <p class="text-sm text-zinc-500 mt-1">Modern websites</p>
-          </div>
-          <div class="w-px bg-white/10 hidden sm:block"></div>
-          <div>
-            <p class="text-2xl font-bold text-white">Apps</p>
-            <p class="text-sm text-zinc-500 mt-1">Web & mobile solutions</p>
-          </div>
-          <div class="w-px bg-white/10 hidden sm:block"></div>
-          <div>
-            <p class="text-2xl font-bold text-white">AI</p>
-            <p class="text-sm text-zinc-500 mt-1">Intelligent integrations</p>
-          </div>
+        <div class="hero-editor-wrap">
+          <div class="editor-glow"></div>
+          <article class="code-window" aria-label="Animated JavaScript code editor">
+            <div class="code-window-header">
+              <div class="window-controls" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">portfolio.js</span>
+              <span class="code-language">JavaScript</span>
+            </div>
+            <div class="code-window-body">
+              <div class="line-numbers" aria-hidden="true">
+                <span v-for="line in 10" :key="line">{{ line }}</span>
+              </div>
+              <pre><code v-html="highlightedCode"></code><span class="code-caret" aria-hidden="true"></span></pre>
+            </div>
+            <div class="code-window-footer">
+              <div class="tech-badges">
+                <span>Vue 3</span>
+                <span>Laravel</span>
+                <span>MySQL</span>
+              </div>
+              <span class="availability"><i></i> Available for projects</span>
+            </div>
+          </article>
         </div>
       </div>
 
-      <div class="relative hidden lg:block">
-        <div class="relative mx-auto max-w-[520px]">
-          <div class="absolute -inset-4 bg-gradient-to-r from-violet-600/20 to-blue-600/20 rounded-[32px] blur-2xl"></div>
-          <div class="relative glass rounded-[28px] p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-5 pb-4 border-b border-white/8">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
-                <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
-                <span class="w-3 h-3 rounded-full bg-green-400/80"></span>
-              </div>
-              <span class="text-xs text-zinc-500 font-mono">portfolio.js</span>
-            </div>
-            <div class="font-mono text-sm leading-7 space-y-1">
-              <p><span class="text-violet-400">const</span> <span class="text-blue-300">developer</span> <span class="text-zinc-400">=</span> <span class="text-zinc-400">{</span></p>
-              <p class="pl-5"><span class="text-zinc-400">name:</span> <span class="text-emerald-300">'Zabi Azami'</span><span class="text-zinc-500">,</span></p>
-              <p class="pl-5"><span class="text-zinc-400">role:</span> <span class="text-emerald-300">'Full-Stack Developer'</span><span class="text-zinc-500">,</span></p>
-              <p class="pl-5"><span class="text-zinc-400">focus:</span> <span class="text-zinc-400">[</span><span class="text-emerald-300">'Web'</span><span class="text-zinc-500">,</span> <span class="text-emerald-300">'Apps'</span><span class="text-zinc-500">,</span> <span class="text-emerald-300">'AI'</span><span class="text-zinc-400">]</span><span class="text-zinc-500">,</span></p>
-              <p class="pl-5"><span class="text-zinc-400">mindset:</span> <span class="text-emerald-300">'Build with purpose'</span></p>
-              <p><span class="text-zinc-400">}</span></p>
-              <p class="mt-4"><span class="text-violet-400">function</span> <span class="text-blue-300">buildIdea</span><span class="text-zinc-400">(</span><span class="text-orange-300">idea</span><span class="text-zinc-400">) {</span></p>
-              <p class="pl-5"><span class="text-violet-400">return</span> <span class="text-emerald-300">`Digital Reality: ${idea}`</span></p>
-              <p><span class="text-zinc-400">}</span></p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-white/8 flex items-center justify-between">
-              <div class="flex gap-2">
-                <span class="px-3 py-1 rounded-full bg-violet-500/10 text-violet-300 text-xs border border-violet-500/20">Vue 3</span>
-                <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs border border-blue-500/20">Laravel</span>
-                <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs border border-indigo-500/20">MySQL</span>
-              </div>
-              <span class="flex items-center gap-2 text-xs text-emerald-400">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Available for projects
-              </span>
-            </div>
-          </div>
+      <div class="hero-specialties" aria-label="Areas of focus">
+        <div>
+          <span class="specialty-mark">01</span>
+          <span><strong>Web</strong><small>Modern websites</small></span>
         </div>
+        <div>
+          <span class="specialty-mark">02</span>
+          <span><strong>Apps</strong><small>Web &amp; mobile solutions</small></span>
+        </div>
+        <button class="hero-scroll" @click="scrollTo('#about')" aria-label="Scroll to about section">
+          <span>Scroll to explore</span><ChevronDown :size="16" />
+        </button>
       </div>
     </div>
-
-    <button @click="scrollTo('#about')" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-white transition-colors hidden md:flex flex-col items-center gap-2" aria-label="Scroll down">
-      <span class="text-xs tracking-[0.2em] uppercase">Scroll</span>
-      <ChevronDown :size="18" class="animate-bounce" />
-    </button>
   </section>
 </template>

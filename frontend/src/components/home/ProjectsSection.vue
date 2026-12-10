@@ -5,28 +5,33 @@ const { projects } = useSiteData()
 </script>
 
 <template>
-  <section id="projects" class="section-pad bg-[#0b0d12]">
+  <section id="projects" class="section-pad site-section">
     <div class="container-shell">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal-on-scroll">
         <div class="max-w-2xl">
           <p class="section-label">Projects</p>
-          <h2 class="section-title">Selected work & future builds.</h2>
-          <p class="section-desc">A space for real projects as they are completed. Details, demos, and source links will be added here.</p>
+          <h2 class="section-title">Selected work &amp; experiments.</h2>
+          <p class="section-desc">A closer look at products, ideas, and the details behind each build.</p>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        <article v-for="project in projects" :key="project.id" class="card-surface overflow-hidden group flex flex-col">
+      <div v-if="projects.length" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <article
+          v-for="(project, index) in projects"
+          :key="project.id"
+          class="card-surface overflow-hidden group flex flex-col reveal-on-scroll"
+          :style="{ '--reveal-delay': `${index * 80}ms` }"
+        >
           <div class="relative aspect-[16/10] bg-gradient-to-br from-violet-600/15 via-[#14161d] to-blue-600/10 border-b border-white/8 overflow-hidden">
             <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0); background-size: 22px 22px;"></div>
+            <img v-if="project.image" :src="project.image" :alt="`${project.title} project preview`" loading="lazy" class="project-image absolute inset-0 h-full w-full object-cover" />
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-16 h-16 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-violet-300">
+              <div v-if="!project.image" class="w-16 h-16 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-violet-300">
                 <FolderCode :size="30" />
               </div>
             </div>
             <div class="absolute top-4 left-4 flex gap-2">
               <span v-if="project.featured" class="px-3 py-1 rounded-full text-xs font-medium bg-violet-500/20 text-violet-200 border border-violet-500/25">Featured</span>
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-300 border border-white/10">Placeholder</span>
             </div>
           </div>
 
@@ -58,6 +63,14 @@ const { projects } = useSiteData()
             </div>
           </div>
         </article>
+      </div>
+
+      <div v-else class="project-empty card-surface p-9 sm:p-12 text-center reveal-on-scroll">
+        <div class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-violet-300/15 bg-violet-400/5 text-violet-300">
+          <FolderCode :size="25" />
+        </div>
+        <h3 class="text-lg font-semibold text-white">New work is taking shape</h3>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-7 text-zinc-400">Projects will appear here as they are added. In the meantime, get in touch to talk about what we could build together.</p>
       </div>
     </div>
   </section>

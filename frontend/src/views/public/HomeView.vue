@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import HeroSection from '@/components/home/HeroSection.vue'
@@ -12,9 +12,27 @@ import { useSiteData } from '@/data/useSiteData'
 
 const route = useRoute()
 const { load } = useSiteData()
+let revealObserver
 
 onMounted(async () => {
   await load()
+  await nextTick()
+
+  const revealItems = document.querySelectorAll('.reveal-on-scroll')
+  if ('IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' })
+    revealItems.forEach(item => revealObserver.observe(item))
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'))
+  }
+
   if (route.hash) {
     setTimeout(() => {
       const el = document.querySelector(route.hash)
@@ -22,6 +40,8 @@ onMounted(async () => {
     }, 100)
   }
 })
+
+onUnmounted(() => revealObserver?.disconnect())
 </script>
 
 <template>

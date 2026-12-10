@@ -1,7 +1,7 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
-import { Menu, X } from '@lucide/vue'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Menu, X, ArrowUpRight } from '@lucide/vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -18,7 +18,7 @@ const links = [
 ]
 
 const onScroll = () => {
-  scrolled.value = window.scrollY > 20
+  scrolled.value = window.scrollY > 24
 }
 
 const goTo = async (href) => {
@@ -27,56 +27,58 @@ const goTo = async (href) => {
     await router.push({ path: '/', hash: href })
     return
   }
-  const el = document.querySelector(href)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-onMounted(() => window.addEventListener('scroll', onScroll))
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
-    :class="scrolled ? 'bg-[#07080b]/88 backdrop-blur-xl border-b border-white/8' : 'bg-transparent'"
-  >
-    <div class="container-shell h-20 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3" @click.prevent="goTo('#home')">
-        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-violet-500/20">ZA</span>
-        <span class="text-white font-bold tracking-[0.18em] text-sm sm:text-base">ZABI AZAMI</span>
+  <header class="site-nav" :class="{ 'site-nav-scrolled': scrolled, 'site-nav-open': isOpen }">
+    <div class="container-shell site-nav-inner">
+      <a href="#home" class="brand" @click.prevent="goTo('#home')" aria-label="Zabi Azami home">
+        <span class="brand-mark">ZA</span>
+        <span class="brand-name">ZABI AZAMI</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8">
+      <nav class="desktop-nav" aria-label="Main navigation">
         <a
           v-for="link in links"
           :key="link.href"
           :href="link.href"
-          class="text-sm text-zinc-300 hover:text-white transition-colors"
           @click.prevent="goTo(link.href)"
-        >
-          {{ link.label }}
+        >{{ link.label }}</a>
+        <a href="#contact" class="nav-cta" @click.prevent="goTo('#contact')">
+          Let's Talk <ArrowUpRight :size="15" />
         </a>
-        <a href="#contact" class="btn-primary !py-3 !px-5 !text-sm" @click.prevent="goTo('#contact')">Let's Talk</a>
       </nav>
 
-      <button class="md:hidden text-white p-2" @click="isOpen = !isOpen" aria-label="Toggle menu">
-        <X v-if="isOpen" :size="24" />
-        <Menu v-else :size="24" />
+      <button
+        class="mobile-menu-toggle"
+        @click="isOpen = !isOpen"
+        :aria-expanded="isOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <X v-if="isOpen" :size="22" />
+        <Menu v-else :size="22" />
       </button>
     </div>
 
-    <div v-if="isOpen" class="md:hidden border-t border-white/8 bg-[#0b0c10]/96 backdrop-blur-xl">
-      <nav class="container-shell py-5 flex flex-col gap-4">
-        <a
-          v-for="link in links"
-          :key="link.href"
-          :href="link.href"
-          class="text-zinc-300 hover:text-white py-1"
-          @click.prevent="goTo(link.href)"
-        >
-          {{ link.label }}
-        </a>
-      </nav>
-    </div>
+    <nav v-if="isOpen" class="mobile-nav" aria-label="Mobile navigation">
+      <a
+        v-for="link in links"
+        :key="link.href"
+        :href="link.href"
+        @click.prevent="goTo(link.href)"
+      >{{ link.label }}</a>
+      <a href="#contact" class="nav-cta" @click.prevent="goTo('#contact')">
+        Let's Talk <ArrowUpRight :size="15" />
+      </a>
+    </nav>
   </header>
 </template>

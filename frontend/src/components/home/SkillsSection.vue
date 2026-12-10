@@ -13,9 +13,9 @@ const iconMap = {
 </script>
 
 <template>
-  <section id="skills" class="section-pad bg-[#07080b]">
+  <section id="skills" class="section-pad site-section">
     <div class="container-shell">
-      <div class="max-w-2xl mb-14">
+      <div class="max-w-2xl mb-14 reveal-on-scroll">
         <p class="section-label">Skills</p>
         <h2 class="section-title">Technologies I work with.</h2>
         <p class="section-desc">A practical toolkit for building modern web, app, and AI-powered digital products.</p>
@@ -25,7 +25,8 @@ const iconMap = {
         <div
           v-for="category in skillCategories"
           :key="category.name"
-          class="card-surface p-7"
+          class="card-surface p-7 reveal-on-scroll"
+          :style="{ '--reveal-delay': `${skillCategories.indexOf(category) * 75}ms` }"
         >
           <div class="flex items-center gap-4 mb-6">
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/15 to-blue-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
