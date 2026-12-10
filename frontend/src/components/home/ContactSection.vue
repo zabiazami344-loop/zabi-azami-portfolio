@@ -5,7 +5,7 @@ import api from '@/services/api'
 import { useSiteData } from '@/data/useSiteData'
 const { profile } = useSiteData()
 
-const form = ref({ name: '', email: '', subject: '', message: '' })
+const form = ref({ first_name: '', last_name: '', email: '', subject: '', message: '' })
 const errors = ref({})
 const status = ref({ type: '', message: '' })
 const loading = ref(false)
@@ -14,8 +14,11 @@ const linkedin = computed(() => profile.value.socials?.find(s => s.icon === 'lin
 
 const validate = (values) => {
   const e = {}
-  if (!values.name) e.name = 'Name is required.'
-  else if (values.name.length > 120) e.name = 'Name must be 120 characters or fewer.'
+  if (!values.first_name) e.first_name = 'First name is required.'
+  else if (values.first_name.length > 60) e.first_name = 'First name must be 60 characters or fewer.'
+  if (!values.last_name) e.last_name = 'Last name is required.'
+  else if (values.last_name.length > 60) e.last_name = 'Last name must be 60 characters or fewer.'
+  if (values.name.length > 120) e.last_name = 'The combined name must be 120 characters or fewer.'
   if (!values.email) e.email = 'Email is required.'
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) e.email = 'Please enter a valid email address.'
   else if (values.email.length > 150) e.email = 'Email must be 150 characters or fewer.'
@@ -31,7 +34,9 @@ const submit = async () => {
   if (loading.value) return
   status.value = { type: '', message: '' }
   const payload = {
-    name: form.value.name.trim(),
+    first_name: form.value.first_name.trim(),
+    last_name: form.value.last_name.trim(),
+    name: `${form.value.first_name.trim()} ${form.value.last_name.trim()}`.trim(),
     email: form.value.email.trim(),
     subject: form.value.subject.trim(),
     message: form.value.message.trim(),
@@ -41,7 +46,7 @@ const submit = async () => {
   try {
     await api.post('/contact', payload)
     status.value = { type: 'success', message: 'Your message has been sent successfully. Thank you for reaching out.' }
-    form.value = { name: '', email: '', subject: '', message: '' }
+    form.value = { first_name: '', last_name: '', email: '', subject: '', message: '' }
     errors.value = {}
   } catch (err) {
     if (err.errors) errors.value = err.errors
@@ -97,10 +102,17 @@ const submit = async () => {
 
         <div class="card-surface p-7 sm:p-8 reveal-on-scroll">
           <form @submit.prevent="submit" class="space-y-5" novalidate>
-            <div>
-              <label class="field-label" for="name">Name</label>
-              <input id="name" v-model="form.name" type="text" maxlength="120" class="field-input" :class="{ error: errors.name }" placeholder="Your name" :disabled="loading" />
-              <p v-if="errors.name" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.name) ? errors.name[0] : errors.name }}</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="first-name">First name</label>
+                <input id="first-name" v-model="form.first_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.first_name }" placeholder="First name" :disabled="loading" />
+                <p v-if="errors.first_name" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.first_name) ? errors.first_name[0] : errors.first_name }}</p>
+              </div>
+              <div>
+                <label class="field-label" for="last-name">Last name</label>
+                <input id="last-name" v-model="form.last_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.last_name }" placeholder="Last name" :disabled="loading" />
+                <p v-if="errors.last_name" class="text-red-400 text-sm mt-2">{{ Array.isArray(errors.last_name) ? errors.last_name[0] : errors.last_name }}</p>
+              </div>
             </div>
             <div>
               <label class="field-label" for="email">Email</label>
