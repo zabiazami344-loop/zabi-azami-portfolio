@@ -4,41 +4,41 @@ import { useSiteData } from '@/data/useSiteData'
 const { skillCategories } = useSiteData()
 
 const iconMap = {
-  Frontend: Monitor,
-  Backend: Server,
-  Database: Database,
-  Tools: Wrench,
-  'Other Interests': Sparkles,
+  'Frontend Development': Monitor,
+  'Backend Development': Server,
+  Databases: Database,
+  'Tools & Technologies': Wrench,
+  'AI & Application Development': Sparkles,
 }
 </script>
 
 <template>
   <section id="skills" class="section-pad site-section">
     <div class="container-shell">
-      <div class="max-w-2xl mb-14 reveal-on-scroll">
+      <div class="max-w-2xl mb-16 reveal-on-scroll">
         <p class="section-label">Skills</p>
-        <h2 class="section-title">Technologies I work with.</h2>
-        <p class="section-desc">A practical toolkit for building modern web, app, and AI-powered digital products.</p>
+        <h2 class="section-title">Tools of the craft.</h2>
+        <p class="section-desc">A practical, evolving toolkit for building modern web, app, and AI-powered digital products.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-7">
         <div
           v-for="category in skillCategories"
           :key="category.name"
-          class="card-surface p-7 reveal-on-scroll"
-          :style="{ '--reveal-delay': `${skillCategories.indexOf(category) * 75}ms` }"
+          class="card-surface p-8 flex flex-col reveal-on-scroll group"
+          :style="{ '--reveal-delay': `${skillCategories.indexOf(category) * 90}ms` }"
         >
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/15 to-blue-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
-              <component :is="iconMap[category.name] || Sparkles" :size="22" />
+          <div class="flex items-center gap-5 mb-7">
+            <div class="w-13 h-13 rounded-[18px] border border-[#E7E5EC] bg-[#FAF9FD] flex items-center justify-center text-[#4F46E5] group-hover:bg-[#4F46E5] group-hover:text-white transition-colors">
+              <component :is="iconMap[category.name] || Sparkles" :size="24" />
             </div>
-            <h3 class="text-xl font-semibold text-white">{{ category.name }}</h3>
+            <h3 class="text-xl font-semibold text-[#0B0B10] tracking-tight">{{ category.name }}</h3>
           </div>
           <div class="flex flex-wrap gap-3">
             <span
               v-for="skill in category.skills"
               :key="skill"
-              class="px-4 py-2 rounded-lg bg-white/[0.04] border border-white/8 text-sm text-zinc-300 hover:border-violet-500/30 hover:text-white transition-colors"
+              class="px-4 py-2.5 rounded-xl bg-[#FAF9FD] border border-[#E7E5EC] text-sm font-medium text-[#6B6A76] hover:bg-white hover:border-[#4F46E5]/50 hover:text-[#4F46E5] transition-all"
             >
               {{ skill }}
             </span>

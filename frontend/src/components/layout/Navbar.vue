@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Menu, X, ArrowUpRight } from '@lucide/vue'
 
@@ -7,6 +7,7 @@ const router = useRouter()
 const route = useRoute()
 const isOpen = ref(false)
 const scrolled = ref(false)
+const activeSection = ref('#home')
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -17,8 +18,25 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ]
 
+const isActive = computed(() => {
+  if (route.hash) return route.hash
+  return activeSection.value
+})
+
 const onScroll = () => {
-  scrolled.value = window.scrollY > 24
+  scrolled.value = window.scrollY > 20
+  if (typeof document === 'undefined') return
+  const sections = links.map((l) => document.querySelector(l.href))
+  const visible = sections.filter(Boolean)
+  let current = '#home'
+  for (let i = visible.length - 1; i >= 0; i--) {
+    const rect = visible[i].getBoundingClientRect()
+    if (rect.top <= 120) {
+      current = links[i].href
+      break
+    }
+  }
+  if (current !== activeSection.value) activeSection.value = current
 }
 
 const goTo = async (href) => {
@@ -39,7 +57,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header class="site-nav" :class="{ 'site-nav-scrolled': scrolled, 'site-nav-open': isOpen }">
+  <header class="site-nav" :class="{ 'site-nav-scrolled': scrolled }">
     <div class="container-shell site-nav-inner">
       <a href="#home" class="brand" @click.prevent="goTo('#home')" aria-label="Zabi Azami home">
         <span class="brand-mark">ZA</span>
@@ -51,7 +69,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
           v-for="link in links"
           :key="link.href"
           :href="link.href"
+          :class="{ 'is-active': isActive === link.href }"
           @click.prevent="goTo(link.href)"
+          aria-current="page"
         >{{ link.label }}</a>
         <a href="#contact" class="nav-cta" @click.prevent="goTo('#contact')">
           Let's Talk <ArrowUpRight :size="15" />
@@ -74,6 +94,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         v-for="link in links"
         :key="link.href"
         :href="link.href"
+        :class="{ 'is-active': isActive === link.href }"
         @click.prevent="goTo(link.href)"
       >{{ link.label }}</a>
       <a href="#contact" class="nav-cta" @click.prevent="goTo('#contact')">

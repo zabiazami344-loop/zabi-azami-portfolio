@@ -28,11 +28,11 @@ export const profile = {
 }
 
 export const skillCategories = [
-  { name: 'Frontend', skills: ['HTML', 'CSS', 'JavaScript', 'Vue.js', 'Tailwind CSS'] },
-  { name: 'Backend', skills: ['PHP', 'Laravel', 'REST APIs'] },
-  { name: 'Database', skills: ['MySQL'] },
-  { name: 'Tools', skills: ['Git', 'GitHub', 'VS Code'] },
-  { name: 'Other Interests', skills: ['AI Integration', 'Mobile App Development'] },
+  { name: 'Frontend Development', skills: ['HTML5', 'CSS3', 'JavaScript', 'Vue.js 3', 'Tailwind CSS'], icon: 'monitor' },
+  { name: 'Backend Development', skills: ['PHP', 'Laravel', 'REST APIs', 'Node.js'], icon: 'server' },
+  { name: 'Databases', skills: ['MySQL', 'PostgreSQL', 'SQLite'], icon: 'database' },
+  { name: 'Tools & Technologies', skills: ['Git', 'GitHub', 'VS Code', 'Vite', 'Figma'], icon: 'wrench' },
+  { name: 'AI & Application Development', skills: ['AI Integration', 'Web Apps', 'Mobile Apps', 'LLM Prompting'], icon: 'sparkles' },
 ]
 
 export const projects = []
@@ -40,9 +40,8 @@ export const projects = []
 export const services = [
   { title: 'Website Development', description: 'Modern, responsive websites built with clean code, strong performance, and a polished user experience.', icon: 'globe' },
   { title: 'Web Application Development', description: 'Scalable web applications tailored to real business needs, from interface to backend logic.', icon: 'app-window' },
-  { title: 'Mobile Application Development', description: 'Mobile-friendly digital products designed to deliver smooth and practical user experiences.', icon: 'smartphone' },
-  { title: 'Backend Development', description: 'Secure and maintainable server-side systems that power reliable digital products.', icon: 'server' },
-  { title: 'API Development', description: 'Well-structured REST APIs that connect applications, services, and data efficiently.', icon: 'cable' },
+  { title: 'Backend & API Development', description: 'Secure, maintainable server-side systems and well-structured REST APIs.', icon: 'server' },
+  { title: 'Database Development', description: 'Organized relational database structures built for clarity, integrity, and long-term growth.', icon: 'database' },
   { title: 'AI Integration', description: 'Practical AI-powered features integrated into products to enhance functionality and user value.', icon: 'bot' },
-  { title: 'Database Design', description: 'Organized relational database structures built for clarity, integrity, and long-term growth.', icon: 'database' },
+  { title: 'Mobile Application Development', description: 'Mobile-friendly digital products designed to deliver smooth and practical user experiences.', icon: 'smartphone' },
 ]

@@ -12,7 +12,7 @@ const code = [
   "  name: 'Zabi Azami',",
   "  role: 'Full-Stack Developer',",
   "  focus: ['Web', 'Apps', 'AI'],",
-  "  mindset: 'Build with purpose'",
+  "  mindset: 'Build with purpose',",
   '}',
   '',
   'function buildIdea(idea) {',
@@ -52,10 +52,10 @@ onMounted(() => {
   const typeNextCharacter = () => {
     position += 1
     typedCode.value = code.slice(0, position)
-    if (position < code.length) typingTimer = window.setTimeout(typeNextCharacter, 22)
+    if (position < code.length) typingTimer = window.setTimeout(typeNextCharacter, 24)
   }
 
-  typingTimer = window.setTimeout(typeNextCharacter, 420)
+  typingTimer = window.setTimeout(typeNextCharacter, 400)
 })
 
 onUnmounted(() => window.clearTimeout(typingTimer))
@@ -122,7 +122,11 @@ onUnmounted(() => window.clearTimeout(typingTimer))
         </div>
         <div>
           <span class="specialty-mark">02</span>
-          <span><strong>Apps</strong><small>Web &amp; mobile solutions</small></span>
+          <span><strong>Apps</strong><small>Web &amp; mobile</small></span>
+        </div>
+        <div>
+          <span class="specialty-mark">03</span>
+          <span><strong>AI</strong><small>Intelligent features</small></span>
         </div>
         <button class="hero-scroll" @click="scrollTo('#about')" aria-label="Scroll to about section">
           <span>Scroll to explore</span><ChevronDown :size="16" />
