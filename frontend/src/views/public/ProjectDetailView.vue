@@ -1,17 +1,13 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ArrowLeft, ExternalLink, FolderCode } from '@lucide/vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import { useSiteData } from '@/data/useSiteData'
-const { projects, load } = useSiteData()
+const { projects } = useSiteData()
 
 const route = useRoute()
-const project = computed(() => projects.find((p) => p.slug === route.params.slug))
-
-onMounted(() => {
-  load()
-})
+const project = computed(() => projects.value.find((p) => p.slug === route.params.slug))
 </script>
 
 <template>

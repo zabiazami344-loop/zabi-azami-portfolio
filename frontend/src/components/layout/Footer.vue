@@ -45,7 +45,7 @@ const whatsappHref = 'https://wa.me/93786314450'
     <div class="border-t border-[#E7E5EC]">
       <div class="container-shell py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[#6B6A76]">
         <p>© {{ year }} {{ profile.name }}. All rights reserved.</p>
-        <p class="text-[#9A98A4]">Built with Vue, Laravel & MySQL.</p>
+        <p class="text-[#9A98A4]">Built with Vue 3, Tailwind CSS & Vite.</p>
       </div>
     </div>
   </footer>

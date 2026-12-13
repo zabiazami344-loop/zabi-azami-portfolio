@@ -9,12 +9,6 @@
 **/dist/
 **/dist-ssr/
 
-# Runtime data and generated Laravel cache
-**/storage/logs/*
-**/storage/framework/*
-!**/storage/framework/.gitignore
-backend/bootstrap/cache/*.php
-
 # Local logs and OS files
 *.log
 .DS_Store

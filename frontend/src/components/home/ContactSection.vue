@@ -1,14 +1,12 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { Send, Mail, MessageSquare } from '@lucide/vue'
-import api from '@/services/api'
 import { useSiteData } from '@/data/useSiteData'
 const { profile } = useSiteData()
 
 const form = ref({ first_name: '', last_name: '', email: '', subject: '', message: '' })
 const errors = ref({})
 const status = ref({ type: '', message: '' })
-const loading = ref(false)
 const github = computed(() => profile.value.socials?.find(s => s.icon === 'github')?.url || '#')
 const linkedin = computed(() => profile.value.socials?.find(s => s.icon === 'linkedin')?.url || '#')
 
@@ -29,29 +27,38 @@ const validate = (values) => {
   return Object.keys(e).length === 0
 }
 
-const submit = async () => {
-  if (loading.value) return
+const submit = () => {
   status.value = { type: '', message: '' }
   const payload = {
     first_name: form.value.first_name.trim(),
     last_name: form.value.last_name.trim(),
-    name: `${form.value.first_name.trim()} ${form.value.last_name.trim()}`.trim(),
     email: form.value.email.trim(),
     subject: form.value.subject.trim(),
     message: form.value.message.trim(),
   }
   if (!validate(payload)) return
-  loading.value = true
-  try {
-    await api.post('/contact', payload)
-    status.value = { type: 'success', message: 'Your message has been sent successfully. Thank you for reaching out.' }
-    form.value = { first_name: '', last_name: '', email: '', subject: '', message: '' }
-    errors.value = {}
-  } catch (err) {
-    if (err.errors) errors.value = err.errors
-    status.value = { type: 'error', message: err.message || 'Unable to send message right now. Please try again later.' }
-  } finally {
-    loading.value = false
+
+  const recipient = profile.value.email.trim()
+  if (!recipient) {
+    status.value = {
+      type: 'error',
+      message: 'The contact email is not configured yet. Add it to the profile data to enable email drafts.',
+    }
+    return
+  }
+
+  const subject = payload.subject || `Portfolio inquiry from ${payload.first_name} ${payload.last_name}`
+  const body = [
+    `Name: ${payload.first_name} ${payload.last_name}`,
+    `Email: ${payload.email}`,
+    '',
+    payload.message,
+  ].join('\n')
+
+  window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  status.value = {
+    type: 'info',
+    message: 'Your email app should open with the message ready to send. The message is sent only after you send it there.',
   }
 }
 </script>
@@ -104,38 +111,38 @@ const submit = async () => {
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label class="field-label" for="first-name">First name</label>
-                <input id="first-name" v-model="form.first_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.first_name }" placeholder="First name" :disabled="loading" />
+                <input id="first-name" v-model="form.first_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.first_name }" placeholder="First name" />
                 <p v-if="errors.first_name" class="text-[#DC2626] text-sm mt-2.5">{{ Array.isArray(errors.first_name) ? errors.first_name[0] : errors.first_name }}</p>
               </div>
               <div>
                 <label class="field-label" for="last-name">Last name</label>
-                <input id="last-name" v-model="form.last_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.last_name }" placeholder="Last name" :disabled="loading" />
+                <input id="last-name" v-model="form.last_name" type="text" maxlength="60" class="field-input" :class="{ error: errors.last_name }" placeholder="Last name" />
                 <p v-if="errors.last_name" class="text-[#DC2626] text-sm mt-2.5">{{ Array.isArray(errors.last_name) ? errors.last_name[0] : errors.last_name }}</p>
               </div>
             </div>
             <div>
               <label class="field-label" for="email">Email</label>
-              <input id="email" v-model="form.email" type="email" maxlength="150" class="field-input" :class="{ error: errors.email }" placeholder="your.email@example.com" :disabled="loading" />
+              <input id="email" v-model="form.email" type="email" maxlength="150" class="field-input" :class="{ error: errors.email }" placeholder="your.email@example.com" />
               <p v-if="errors.email" class="text-[#DC2626] text-sm mt-2.5">{{ Array.isArray(errors.email) ? errors.email[0] : errors.email }}</p>
             </div>
             <div>
               <label class="field-label" for="subject">Subject</label>
-              <input id="subject" v-model="form.subject" type="text" maxlength="200" class="field-input" :class="{ error: errors.subject }" placeholder="How can I help?" :disabled="loading" />
+              <input id="subject" v-model="form.subject" type="text" maxlength="200" class="field-input" :class="{ error: errors.subject }" placeholder="How can I help?" />
               <p v-if="errors.subject" class="text-[#DC2626] text-sm mt-2.5">{{ Array.isArray(errors.subject) ? errors.subject[0] : errors.subject }}</p>
             </div>
             <div>
               <label class="field-label" for="message">Message</label>
-              <textarea id="message" v-model="form.message" rows="5" minlength="10" maxlength="5000" class="field-input" :class="{ error: errors.message }" placeholder="Tell me about your idea or project..." :disabled="loading"></textarea>
+              <textarea id="message" v-model="form.message" rows="5" minlength="10" maxlength="5000" class="field-input" :class="{ error: errors.message }" placeholder="Tell me about your idea or project..."></textarea>
               <p v-if="errors.message" class="text-[#DC2626] text-sm mt-2.5">{{ Array.isArray(errors.message) ? errors.message[0] : errors.message }}</p>
             </div>
 
-            <div v-if="status.message" :class="status.type === 'success' ? 'bg-[#F0FDF4] border-[#86EFAC]/50 text-[#16A34A]' : 'bg-[#FEF2F2] border-[#FCA5A5]/50 text-[#DC2626]'" class="border rounded-xl px-5 py-4 text-sm">
+            <div v-if="status.message" :class="status.type === 'info' ? 'bg-[#EFF6FF] border-[#93C5FD]/50 text-[#1D4ED8]' : 'bg-[#FEF2F2] border-[#FCA5A5]/50 text-[#DC2626]'" class="border rounded-xl px-5 py-4 text-sm" role="status">
               {{ status.message }}
             </div>
 
-            <button type="submit" class="btn-primary w-full justify-center !py-4 disabled:opacity-60 disabled:cursor-not-allowed" :disabled="loading">
-              <span>{{ loading ? 'Sending...' : 'Send Message' }}</span>
-              <Send v-if="!loading" :size="18" />
+            <button type="submit" class="btn-primary w-full justify-center !py-4">
+              <span>Prepare Email</span>
+              <Send :size="18" />
             </button>
           </form>
         </div>

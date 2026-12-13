@@ -69,7 +69,7 @@ onUnmounted(() => window.clearTimeout(typingTimer))
     <div class="container-shell hero-content">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker"><span></span> Full-Stack Developer</p>
+          <p class="hero-kicker">Full-Stack Developer</p>
           <h1 class="hero-title">
             <span>Zabi</span>
             <span class="hero-title-accent">Azami</span>
@@ -78,21 +78,22 @@ onUnmounted(() => window.clearTimeout(typingTimer))
           <p class="hero-description">{{ profile.intro }}</p>
 
           <div class="hero-actions">
-            <button class="btn-primary" @click="scrollTo('#projects')">
+            <button class="btn btn-primary" @click="scrollTo('#projects')">
               Explore My Work <ArrowRight :size="18" />
             </button>
-            <button class="btn-secondary" @click="scrollTo('#contact')">
+            <button class="btn btn-outline" @click="scrollTo('#contact')">
               <Mail :size="17" /> Contact Me
             </button>
           </div>
         </div>
 
-        <div class="hero-editor-wrap">
-          <div class="editor-glow"></div>
+        <div class="hero-editor">
           <article class="code-window" aria-label="Animated JavaScript code editor">
             <div class="code-window-header">
               <div class="window-controls" aria-hidden="true">
-                <span></span><span></span><span></span>
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
               </div>
               <span class="code-filename">portfolio.js</span>
               <span class="code-language">JavaScript</span>
@@ -101,13 +102,16 @@ onUnmounted(() => window.clearTimeout(typingTimer))
               <div class="line-numbers" aria-hidden="true">
                 <span v-for="line in 10" :key="line">{{ line }}</span>
               </div>
-              <pre><code v-html="highlightedCode"></code><span class="code-caret" aria-hidden="true"></span></pre>
+              <pre>
+                <code v-html="highlightedCode"></code>
+                <span class="code-caret" aria-hidden="true"></span>
+              </pre>
             </div>
             <div class="code-window-footer">
               <div class="tech-badges">
                 <span>Vue 3</span>
-                <span>Laravel</span>
-                <span>MySQL</span>
+                <span>Tailwind CSS</span>
+                <span>Vite</span>
               </div>
               <span class="availability"><i></i> Available for projects</span>
             </div>
@@ -115,21 +119,37 @@ onUnmounted(() => window.clearTimeout(typingTimer))
         </div>
       </div>
 
-      <div class="hero-specialties" aria-label="Areas of focus">
-        <div>
-          <span class="specialty-mark">01</span>
-          <span><strong>Web</strong><small>Modern websites</small></span>
+      <div class="hero-bottom">
+        <div class="hero-specialties">
+          <div>
+            <span class="specialty-mark">01</span>
+            <div>
+              <strong>Web</strong>
+              <small>Modern websites</small>
+            </div>
+          </div>
+          <div>
+            <span class="specialty-mark">02</span>
+            <div>
+              <strong>Apps</strong>
+              <small>Web &amp; mobile</small>
+            </div>
+          </div>
+          <div>
+            <span class="specialty-mark">03</span>
+            <div>
+              <strong>AI</strong>
+              <small>Intelligent features</small>
+            </div>
+          </div>
         </div>
-        <div>
-          <span class="specialty-mark">02</span>
-          <span><strong>Apps</strong><small>Web &amp; mobile</small></span>
-        </div>
-        <div>
-          <span class="specialty-mark">03</span>
-          <span><strong>AI</strong><small>Intelligent features</small></span>
-        </div>
-        <button class="hero-scroll" @click="scrollTo('#about')" aria-label="Scroll to about section">
-          <span>Scroll to explore</span><ChevronDown :size="16" />
+        <button
+          class="btn-scroll"
+          @click="scrollTo('#about')"
+          aria-label="Scroll to about section"
+        >
+          <span>Scroll to explore</span>
+          <ChevronDown :size="16" />
         </button>
       </div>
     </div>

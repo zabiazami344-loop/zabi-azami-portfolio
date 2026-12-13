@@ -1,5 +1,17 @@
-# Vue 3 + Vite
+# Frontend
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3 single-page portfolio using JavaScript, Vue Router, Tailwind CSS 4, and Vite.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Install dependencies and run the development server from this directory:
+
+```sh
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build`; preview it with `npm run preview`.
+
+Portfolio content is maintained in `src/data/siteData.js`. The contact form
+opens a prefilled email draft when `VITE_PUBLIC_EMAIL` is configured in `.env`
+or a public email address is set in `src/data/siteData.js`. Admin routes are
+intentionally disabled in this frontend-only version.

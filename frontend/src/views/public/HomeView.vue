@@ -8,14 +8,11 @@ import SkillsSection from '@/components/home/SkillsSection.vue'
 import ProjectsSection from '@/components/home/ProjectsSection.vue'
 import ServicesSection from '@/components/home/ServicesSection.vue'
 import ContactSection from '@/components/home/ContactSection.vue'
-import { useSiteData } from '@/data/useSiteData'
 
 const route = useRoute()
-const { load } = useSiteData()
 let revealObserver
 
 onMounted(async () => {
-  await load()
   await nextTick()
 
   const revealItems = document.querySelectorAll('.reveal-on-scroll')

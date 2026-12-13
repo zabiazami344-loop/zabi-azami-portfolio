@@ -20,7 +20,7 @@ export const profile = {
       text: 'I enjoy solving problems through code and continuously learning new technologies to build better digital experiences.',
     },
   ],
-  email: '',
+  email: import.meta.env.VITE_PUBLIC_EMAIL || '',
   socials: [
     { platform: 'GitHub', url: '#', icon: 'github' },
     { platform: 'LinkedIn', url: '#', icon: 'linkedin' },
