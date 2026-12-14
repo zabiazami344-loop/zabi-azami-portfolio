@@ -31,7 +31,7 @@ const logout = async () => {
       <div class="mb-10 flex items-center gap-3 px-1">
         <span class="grid h-11 w-11 place-items-center rounded-[14px] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-violet-950/40">ZA</span>
         <div>
-          <p class="text-xs font-bold tracking-[0.16em] text-zinc-100">ZABI AZAMI</p>
+          <p class="text-xs font-bold tracking-[0.16em] text-zinc-100">ZABIULLAH AZAMI</p>
           <p class="mt-1 text-[11px] text-zinc-500">Portfolio studio</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ const logout = async () => {
         <div class="flex items-center gap-3">
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-xs font-bold text-white">ZA</span>
           <div>
-            <p class="text-xs font-bold tracking-[0.12em] text-zinc-100">ZABI AZAMI</p>
+            <p class="text-xs font-bold tracking-[0.12em] text-zinc-100">ZABIULLAH AZAMI</p>
             <p class="mt-0.5 text-[10px] text-zinc-500">Admin workspace</p>
           </div>
         </div>

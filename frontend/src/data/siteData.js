@@ -1,6 +1,6 @@
 export const profile = {
-  name: 'Zabi Azami',
-  firstName: 'Zabi',
+  name: 'Zabiullah Azami',
+  firstName: 'Zabiullah',
   lastName: 'Azami',
   title: 'Full-Stack Developer | Web & App Developer',
   tagline: 'Building Ideas Into Digital Reality.',
@@ -28,11 +28,80 @@ export const profile = {
 }
 
 export const skillCategories = [
-  { name: 'Frontend Development', skills: ['HTML5', 'CSS3', 'JavaScript', 'Vue.js 3', 'Tailwind CSS'], icon: 'monitor' },
-  { name: 'Backend Development', skills: ['PHP', 'Laravel', 'REST APIs', 'Node.js'], icon: 'server' },
-  { name: 'Databases', skills: ['MySQL', 'PostgreSQL', 'SQLite'], icon: 'database' },
-  { name: 'Tools & Technologies', skills: ['Git', 'GitHub', 'VS Code', 'Vite', 'Figma'], icon: 'wrench' },
-  { name: 'AI & Application Development', skills: ['AI Integration', 'Web Apps', 'Mobile Apps', 'LLM Prompting'], icon: 'sparkles' },
+  {
+    name: 'Frontend',
+    skills: [
+      'HTML5 & Semantic Markup',
+      'CSS3 (Flexbox, Grid, Responsive Design)',
+      'Tailwind CSS / Sass',
+      'JavaScript (ES6+)',
+      'TypeScript',
+      'Vue.js (Pinia, Vue Router)',
+      'React (Redux, Next.js)',
+      'Nuxt.js (SSR/SSG)',
+      'Vite / Webpack',
+      'Web Accessibility (WCAG) & Core Web Vitals',
+    ],
+    icon: 'monitor',
+  },
+  {
+    name: 'Backend',
+    skills: [
+      'PHP & Laravel',
+      'Node.js & Express',
+      'Python & Django',
+      'RESTful APIs & GraphQL',
+      'Authentication (OAuth2, JWT, Sessions)',
+      'WebSockets / Real-time Events',
+      'Queues & Background Jobs',
+      'Web Security (OWASP Top 10, CORS, CSRF, XSS)',
+    ],
+    icon: 'server',
+  },
+  {
+    name: 'Databases & Caching',
+    skills: [
+      'MySQL',
+      'PostgreSQL',
+      'Database Indexing & Query Optimization',
+      'Redis (Caching & Session Storage)',
+      'MongoDB (NoSQL)',
+    ],
+    icon: 'database',
+  },
+  {
+    name: 'DevOps, Cloud & Servers',
+    skills: [
+      'Git & GitHub / GitLab',
+      'Docker & Docker Compose',
+      'CI/CD Pipelines (GitHub Actions)',
+      'Linux CLI',
+      'Nginx / Apache',
+      'AWS / DigitalOcean / Google Cloud',
+      'DNS, SSL/TLS & Reverse Proxies',
+    ],
+    icon: 'cloud',
+  },
+  {
+    name: 'Testing & Monitoring',
+    skills: [
+      'PHPUnit / Jest / Vitest',
+      'Playwright / Cypress (End-to-End Testing)',
+      'Postman / Swagger (API Documentation & Testing)',
+      'Sentry / Logging & Error Monitoring',
+    ],
+    icon: 'flask',
+  },
+  {
+    name: 'Architecture & Engineering',
+    skills: [
+      'System Design & Scalability',
+      'Design Patterns & SOLID Principles',
+      'Microservices vs. Monolith Architecture',
+      'Agile / Scrum & Code Reviews',
+    ],
+    icon: 'layers',
+  },
 ]
 
 export const projects = []

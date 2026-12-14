@@ -1,4 +1,4 @@
-# Zabi Azami Portfolio
+# Zabiullah Azami Portfolio
 
 A frontend-only portfolio built with Vue 3, JavaScript, Vue Router, Tailwind CSS, and Vite.
 

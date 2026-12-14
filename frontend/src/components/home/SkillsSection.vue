@@ -1,49 +1,51 @@
 <script setup>
-import { Monitor, Server, Database, Wrench, Sparkles } from '@lucide/vue'
+import { Monitor, Server, Database, Cloud, FlaskConical, Layers, Sparkles } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
+import SectionHeading from '@/components/home/SectionHeading.vue'
+
 const { skillCategories } = useSiteData()
 
 const iconMap = {
-  'Frontend Development': Monitor,
-  'Backend Development': Server,
-  Databases: Database,
-  'Tools & Technologies': Wrench,
-  'AI & Application Development': Sparkles,
+  Frontend: Monitor,
+  Backend: Server,
+  'Databases & Caching': Database,
+  'DevOps, Cloud & Servers': Cloud,
+  'Testing & Monitoring': FlaskConical,
+  'Architecture & Engineering': Layers,
 }
 </script>
 
 <template>
-  <section id="skills" class="section-pad site-section">
+  <section id="skills" class="section-pad site-section section-alt">
     <div class="container-shell">
-      <div class="max-w-2xl mb-16 reveal-on-scroll">
-        <p class="section-label">Skills</p>
-        <h2 class="section-title">Tools of the craft.</h2>
-        <p class="section-desc">A practical, evolving toolkit for building modern web, app, and AI-powered digital products.</p>
-      </div>
+      <SectionHeading
+        index="02"
+        label="Skills"
+        description="A full-stack toolkit spanning interface, server, data, delivery, and architecture."
+      >
+        Tools of <em>the craft</em>.
+      </SectionHeading>
 
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-7">
-        <div
-          v-for="category in skillCategories"
+      <div class="skills-grid">
+        <article
+          v-for="(category, index) in skillCategories"
           :key="category.name"
-          class="card-surface p-8 flex flex-col reveal-on-scroll group"
-          :style="{ '--reveal-delay': `${skillCategories.indexOf(category) * 90}ms` }"
+          class="card-surface skill-card reveal-on-scroll"
+          :style="{ '--reveal-delay': `${index * 80}ms` }"
         >
-          <div class="flex items-center gap-5 mb-7">
-            <div class="w-13 h-13 rounded-[18px] border border-[#E7E5EC] bg-[#FAF9FD] flex items-center justify-center text-[#4F46E5] group-hover:bg-[#4F46E5] group-hover:text-white transition-colors">
-              <component :is="iconMap[category.name] || Sparkles" :size="24" />
-            </div>
-            <h3 class="text-xl font-semibold text-[#0B0B10] tracking-tight">{{ category.name }}</h3>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <span
-              v-for="skill in category.skills"
-              :key="skill"
-              class="px-4 py-2.5 rounded-xl bg-[#FAF9FD] border border-[#E7E5EC] text-sm font-medium text-[#6B6A76] hover:bg-white hover:border-[#4F46E5]/50 hover:text-[#4F46E5] transition-all"
-            >
-              {{ skill }}
+          <div class="skill-card-head">
+            <span class="skill-icon">
+              <component :is="iconMap[category.name] || Sparkles" :size="20" :stroke-width="1.7" />
             </span>
+            <span class="skill-index">{{ String(index + 1).padStart(2, '0') }}</span>
           </div>
-        </div>
+
+          <h3>{{ category.name }}</h3>
+
+          <div class="tag-list">
+            <span v-for="skill in category.skills" :key="skill" class="tag">{{ skill }}</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
