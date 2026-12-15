@@ -140,15 +140,15 @@ onUnmounted(() => window.clearInterval(refreshTimer))
 </script>
 
 <template>
-  <div class="messages-page space-y-6">
+  <div class="messages-page admin-page space-y-6">
     <header class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-          <span class="h-px w-6 bg-violet-400"></span> Inbox
+        <p class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+          <span class="h-px w-6 bg-white/[0.05]"></span> Inbox
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Messages</h1>
-          <span class="rounded-full border border-violet-300/15 bg-violet-400/10 px-2.5 py-1 text-xs font-medium text-violet-200">{{ items.length }}</span>
+          <span class="rounded-full border border-[#252525] bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-white">{{ items.length }}</span>
         </div>
         <p class="mt-2 text-sm text-zinc-400">Contact form submissions from your website.</p>
       </div>
@@ -156,15 +156,15 @@ onUnmounted(() => window.clearInterval(refreshTimer))
         type="button"
         @click="load()"
         :disabled="loading"
-        class="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-3.5 text-sm font-medium text-zinc-300 transition hover:border-violet-300/25 hover:bg-violet-400/[0.06] hover:text-white disabled:cursor-wait disabled:opacity-60 sm:self-auto"
+        class="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-[#252525] bg-white/[0.03] px-3.5 text-sm font-medium text-zinc-300 transition hover:border-[#252525] hover:bg-white/[0.04] hover:text-white disabled:cursor-wait disabled:opacity-60 sm:self-auto"
       >
         <RefreshCw :size="15" :class="{ 'animate-spin': loading }" />
         Refresh
       </button>
     </header>
 
-    <div v-if="error" role="alert" class="flex items-start gap-3 rounded-xl border border-red-400/20 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200">
-      <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-red-400"></span>
+    <div v-if="error" role="alert" class="flex items-start gap-3 rounded-xl border border-[#252525] bg-white/[0.05] px-4 py-3 text-sm text-white">
+      <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-white"></span>
       <span>{{ error }}</span>
     </div>
 
@@ -178,7 +178,7 @@ onUnmounted(() => window.clearInterval(refreshTimer))
               type="search"
               placeholder="Search messages..."
               aria-label="Search messages"
-              class="w-full rounded-xl border border-white/[0.08] bg-black/20 py-2.5 pl-10 pr-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-violet-400/40 focus:ring-2 focus:ring-violet-500/10"
+              class="w-full rounded-xl border border-white/[0.08] bg-black/20 py-2.5 pl-10 pr-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-[#252525] focus:ring-0"
             />
           </label>
           <div class="mt-4 flex items-center gap-2">
@@ -194,10 +194,10 @@ onUnmounted(() => window.clearInterval(refreshTimer))
               type="button"
               @click="filter = 'unread'"
               class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition"
-              :class="filter === 'unread' ? 'bg-violet-400/10 text-violet-200' : 'text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-300'"
+              :class="filter === 'unread' ? 'bg-white/[0.05] text-white' : 'text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-300'"
             >
-              <span class="h-1.5 w-1.5 rounded-full bg-violet-400"></span>
-              Unread <span class="text-violet-300">{{ unreadCount }}</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-white/[0.05]"></span>
+              Unread <span class="text-white">{{ unreadCount }}</span>
             </button>
             <span v-if="lastUpdated" class="ml-auto hidden text-[10px] text-zinc-600 sm:inline">Live · {{ formatDate(lastUpdated) }}</span>
           </div>
@@ -214,7 +214,7 @@ onUnmounted(() => window.clearInterval(refreshTimer))
             </div>
           </div>
 
-          <div v-else-if="visibleItems.length === 0" class="px-6 py-12 text-center">
+          <div v-else-if="visibleItems.length === 0" class="inbox-empty px-6 py-12 text-center">
             <div class="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.025] text-zinc-500">
               <Inbox :size="21" />
             </div>
@@ -222,7 +222,7 @@ onUnmounted(() => window.clearInterval(refreshTimer))
             <p class="mx-auto mt-2 max-w-[230px] text-xs leading-5 text-zinc-500">
               {{ items.length === 0 ? 'New contact form submissions will show up here.' : 'Try a different search or switch back to all messages.' }}
             </p>
-            <button v-if="filter === 'unread' || search" type="button" @click="filter = 'all'; search = ''" class="mt-4 text-xs font-medium text-violet-300 hover:text-violet-200">
+            <button v-if="filter === 'unread' || search" type="button" @click="filter = 'all'; search = ''" class="mt-4 text-xs font-medium text-white hover:text-white">
               Clear filters
             </button>
           </div>
@@ -245,11 +245,11 @@ onUnmounted(() => window.clearInterval(refreshTimer))
                   <span class="flex items-center justify-between gap-2">
                     <span class="flex min-w-0 items-center gap-2">
                       <span class="truncate text-sm font-semibold" :class="message.is_read ? 'text-zinc-300' : 'text-white'">{{ message.name }}</span>
-                      <span v-if="!message.is_read" class="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,.7)]" aria-label="Unread"></span>
+                      <span v-if="!message.is_read" class="h-1.5 w-1.5 shrink-0 rounded-full bg-white/[0.05] shadow-[0_0_8px_rgba(255,255,255,.7)]" aria-label="Unread"></span>
                     </span>
                     <time class="shrink-0 text-[10px] text-zinc-500" :datetime="message.created_at" :title="formatFullDate(message.created_at)">{{ formatDate(message.created_at) }}</time>
                   </span>
-                  <span class="mt-1 block truncate text-xs" :class="message.is_read ? 'text-zinc-500' : 'font-medium text-violet-200'">{{ message.subject || '(No subject)' }}</span>
+                  <span class="mt-1 block truncate text-xs" :class="message.is_read ? 'text-zinc-500' : 'font-medium text-white'">{{ message.subject || '(No subject)' }}</span>
                   <span class="mt-1.5 block truncate text-[11px] text-zinc-600">{{ message.email }}</span>
                   <span class="mt-2 block truncate text-[11px] leading-5 text-zinc-500">{{ preview(message.message) }}</span>
                 </span>
@@ -260,13 +260,13 @@ onUnmounted(() => window.clearInterval(refreshTimer))
 
         <div class="flex items-center justify-between border-t border-white/[0.07] px-4 py-3 text-[10px] text-zinc-600 sm:px-5">
           <span>{{ visibleItems.length }} {{ visibleItems.length === 1 ? 'message' : 'messages' }}</span>
-          <span class="flex items-center gap-1.5"><i class="h-1.5 w-1.5 rounded-full bg-emerald-400"></i> Auto-updates every 5 seconds</span>
+          <span class="flex items-center gap-1.5"><i class="h-1.5 w-1.5 rounded-full bg-white"></i> Auto-updates every 5 seconds</span>
         </div>
       </section>
 
       <section class="detail-panel min-w-0 rounded-2xl" aria-label="Selected message details">
         <div v-if="!selected" class="flex min-h-[410px] flex-col items-center justify-center px-6 py-12 text-center">
-          <div class="mb-5 grid h-16 w-16 place-items-center rounded-[22px] border border-violet-300/15 bg-violet-400/[0.06] text-violet-300">
+          <div class="mb-5 grid h-16 w-16 place-items-center rounded-[22px] border border-[#252525] bg-white/[0.05] text-white">
             <MailOpen :size="26" />
           </div>
           <h2 class="text-base font-semibold text-zinc-200">Your messages, in one place</h2>
@@ -279,13 +279,13 @@ onUnmounted(() => window.clearInterval(refreshTimer))
         <article v-else class="message-detail">
           <header class="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.07] px-5 py-5 sm:px-7 sm:py-6">
             <div class="min-w-0">
-              <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-violet-300">Message details</p>
+              <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">Message details</p>
               <h2 class="break-words text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">{{ selected.subject || '(No subject)' }}</h2>
             </div>
             <button
               type="button"
               @click="askDelete(selected.id)"
-              class="inline-flex h-9 items-center gap-2 rounded-lg border border-rose-400/15 bg-rose-400/[0.04] px-3 text-xs font-medium text-rose-300 transition hover:border-rose-400/30 hover:bg-rose-400/[0.09] hover:text-rose-200"
+              class="inline-flex h-9 items-center gap-2 rounded-lg border border-[#252525] bg-[#141414] px-3 text-xs font-medium text-white transition hover:border-[#252525] hover:bg-[#1a1a1a] hover:text-white"
             >
               <Trash2 :size="14" /> Delete
             </button>
@@ -297,7 +297,7 @@ onUnmounted(() => window.clearInterval(refreshTimer))
             </span>
             <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-semibold text-zinc-100">{{ selected.name }}</p>
-              <a :href="`mailto:${selected.email}`" class="mt-0.5 block truncate text-xs text-zinc-500 transition hover:text-violet-300">{{ selected.email }}</a>
+              <a :href="`mailto:${selected.email}`" class="mt-0.5 block truncate text-xs text-zinc-500 transition hover:text-white">{{ selected.email }}</a>
             </div>
             <time class="text-xs text-zinc-500" :datetime="selected.created_at" :title="formatFullDate(selected.created_at)">{{ formatFullDate(selected.created_at) }}</time>
           </div>
@@ -308,14 +308,14 @@ onUnmounted(() => window.clearInterval(refreshTimer))
           </div>
 
           <footer class="flex flex-wrap items-center gap-2 border-t border-white/[0.07] px-5 py-4 sm:px-7">
-            <a :href="replyHref" target="_blank" rel="noopener noreferrer" aria-label="Reply in Gmail (opens in a new tab)" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-4 text-xs font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:-translate-y-0.5 hover:shadow-violet-900/35">
+            <a :href="replyHref" target="_blank" rel="noopener noreferrer" aria-label="Reply in Gmail (opens in a new tab)" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-semibold text-black transition hover:-translate-y-0.5 hover:bg-[#dcdcdc]">
               <Reply :size="15" /> Reply <ArrowUpRight :size="13" class="opacity-70" />
             </a>
             <button
               v-if="!selected.is_read"
               type="button"
               @click="markRead(selected.id)"
-              class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/[0.09] px-3.5 text-xs font-medium text-zinc-300 transition hover:border-violet-300/25 hover:bg-violet-400/[0.05] hover:text-white"
+              class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/[0.09] px-3.5 text-xs font-medium text-zinc-300 transition hover:border-[#252525] hover:bg-white/[0.05] hover:text-white"
             >
               <Check :size="14" /> Mark as read
             </button>
@@ -337,51 +337,29 @@ onUnmounted(() => window.clearInterval(refreshTimer))
 </template>
 
 <style scoped>
-.inbox-panel,
-.detail-panel {
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.03), transparent 38%),
-    rgba(19, 18, 28, 0.94);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
-}
-.inbox-layout {
-  display: grid;
-  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
-  align-items: start;
-  gap: 18px;
-}
-.message-row { animation: inbox-enter 300ms ease both; }
-.message-row-selected {
-  border-color: rgba(167, 139, 250, 0.2);
-  background: linear-gradient(110deg, rgba(139, 92, 246, 0.12), rgba(139, 92, 246, 0.035));
-  box-shadow: inset 2px 0 0 #9c78ee;
-}
-.sender-avatar {
-  border: 1px solid hsla(var(--avatar-hue), 85%, 78%, 0.2);
-  background: linear-gradient(145deg, hsla(var(--avatar-hue), 73%, 55%, 0.22), hsla(var(--avatar-hue), 57%, 33%, 0.25));
-  color: hsl(var(--avatar-hue), 80%, 83%);
-}
-.message-detail { animation: detail-enter 260ms ease both; }
-.message-list,
-.message-content > div { scrollbar-color: rgba(161, 145, 189, 0.2) transparent; scrollbar-width: thin; }
-@keyframes inbox-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes detail-enter { from { opacity: 0.5; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 1100px) {
-  .inbox-layout { grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr); gap: 14px; }
-}
-@media (max-width: 850px) {
-  .inbox-layout { grid-template-columns: minmax(0, 1fr); }
-  .message-list { max-height: 55vh; }
-  .detail-panel { min-height: 280px; }
-}
-@media (max-width: 520px) {
-  .inbox-layout { gap: 12px; }
-  .message-detail > header { padding: 17px; }
-  .message-detail > div { padding-inline: 17px; }
-  .message-detail > footer { padding-inline: 17px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .message-row, .message-detail { animation: none; }
-}
+.inbox-empty { min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 20px!important; }
+.inbox-empty>div { margin:0 auto 14px!important; }
+.inbox-empty h2,.inbox-empty p { width:100%; text-align:center; }
+.messages-page { max-width:1180px; }
+.messages-page header > div:first-child { min-width:0; }
+.messages-page header button { height:40px; min-height:40px; }
+.inbox-panel,.detail-panel { height:520px; border:1px solid #252525; background:#101010; box-shadow:none; }
+.inbox-layout { display:grid; grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr); align-items:stretch; gap:18px; }
+.inbox-panel { display:flex; flex-direction:column; }
+.inbox-panel > div:first-child { flex:0 0 auto; }
+.inbox-panel .message-list { min-height:0; flex:1; max-height:none!important; }
+.inbox-panel > div:last-child { flex:0 0 auto; }
+.detail-panel { display:flex; min-height:520px; overflow:hidden; }
+.detail-panel > article { width:100%; }
+.message-row { animation:inbox-enter 220ms ease both; }
+.message-row-selected { border-color:#3d3d3d!important; background:#141414!important; box-shadow:inset 2px 0 0 #ffffff!important; }
+.sender-avatar { border:1px solid #252525!important; background:#141414!important; color:#ffffff!important; }
+.message-detail { animation:detail-enter 220ms ease both; }
+.message-list,.message-content>div { scrollbar-color:#303030 transparent; scrollbar-width:thin; }
+@keyframes inbox-enter { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+@keyframes detail-enter { from{opacity:.5;transform:translateY(4px)} to{opacity:1;transform:none} }
+@media(max-width:1100px){.inbox-layout{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:14px}}
+@media(max-width:850px){.inbox-layout{grid-template-columns:minmax(0,1fr)}.inbox-panel,.detail-panel{height:auto;min-height:420px}.inbox-panel .message-list{max-height:55vh}.detail-panel{min-height:280px}.messages-page header{gap:12px}.messages-page header button{align-self:flex-start}}
+@media(max-width:520px){.inbox-layout{gap:12px}.message-detail>header,.message-detail>div,.message-detail>footer{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.message-row,.message-detail{animation:none}}
 </style>

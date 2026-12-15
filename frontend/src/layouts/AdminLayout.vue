@@ -1,23 +1,39 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute, useRouter, RouterLink, RouterView } from 'vue-router'
-import { LayoutDashboard, FolderKanban, Sparkles, Briefcase, User, Mail, LogOut, Menu, X, ExternalLink } from '@lucide/vue'
+import { LayoutDashboard, FolderKanban, Sparkles, Briefcase, User, Mail, LogOut, Menu, X, ExternalLink, Settings, Search, Bell, ChevronLeft, ChevronRight } from '@lucide/vue'
 import { authService } from '@/services/auth.service'
 
 const route = useRoute()
 const router = useRouter()
 const open = ref(false)
+const collapsed = ref(false)
+const profileOpen = ref(false)
+const search = ref('')
 
 const nav = [
   { name: 'Dashboard', to: '/admin', icon: LayoutDashboard },
   { name: 'Projects', to: '/admin/projects', icon: FolderKanban },
   { name: 'Skills', to: '/admin/skills', icon: Sparkles },
   { name: 'Services', to: '/admin/services', icon: Briefcase },
-  { name: 'Profile', to: '/admin/profile', icon: User },
   { name: 'Messages', to: '/admin/messages', icon: Mail },
+  { name: 'Profile', to: '/admin/profile', icon: User },
+  { name: 'Settings', to: '/admin/profile', icon: Settings },
 ]
 
 const isActive = (to) => route.path === to
+const pageTitle = computed(() => {
+  const match = nav.find(item => item.to !== '/admin/profile' && isActive(item.to))
+  if (match) return match.name
+  return route.path === '/admin/profile' ? 'Profile' : 'Dashboard'
+})
+
+const submitSearch = () => {
+  const query = search.value.trim().toLowerCase()
+  if (!query) return
+  const match = nav.find(item => item.name.toLowerCase().includes(query))
+  if (match) router.push(match.to)
+}
 
 const logout = async () => {
   await authService.logout()
@@ -26,93 +42,95 @@ const logout = async () => {
 </script>
 
 <template>
-  <div class="admin-shell flex min-h-screen text-white">
-    <aside class="admin-sidebar sticky top-0 hidden h-screen w-[268px] shrink-0 flex-col border-r border-white/[0.07] p-5 lg:flex">
-      <div class="mb-10 flex items-center gap-3 px-1">
-        <span class="grid h-11 w-11 place-items-center rounded-[14px] border border-violet-300/20 bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-violet-950/40">ZA</span>
-        <div>
-          <p class="text-xs font-bold tracking-[0.16em] text-zinc-100">ZABIULLAH AZAMI</p>
-          <p class="mt-1 text-[11px] text-zinc-500">Portfolio studio</p>
-        </div>
+  <div class="admin-shell" :class="{ 'is-collapsed': collapsed }">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <RouterLink to="/admin" class="brand-lockup" aria-label="Admin dashboard">
+          <span class="brand-mark">ZA</span>
+          <div class="brand-copy"><strong>ZABIULLAH AZAMI</strong><span>ADMIN PORTFOLIO</span></div>
+        </RouterLink>
+        <button class="collapse-button desktop-only" type="button" :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'" @click="collapsed = !collapsed">
+          <ChevronLeft v-if="!collapsed" :size="16" /><ChevronRight v-else :size="16" />
+        </button>
       </div>
 
-      <p class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-600">Workspace</p>
-      <nav class="flex-1 space-y-1.5" aria-label="Admin navigation">
-        <RouterLink
-          v-for="item in nav"
-          :key="item.to"
-          :to="item.to"
-          class="group flex items-center gap-3 rounded-xl border px-3.5 py-3 text-[13px] font-medium transition duration-200"
-          :class="isActive(item.to) ? 'border-violet-300/15 bg-gradient-to-r from-violet-500/[0.15] to-violet-500/[0.06] text-violet-100 shadow-[inset_2px_0_0_#a78bfa]' : 'border-transparent text-zinc-500 hover:border-white/[0.05] hover:bg-white/[0.035] hover:text-zinc-200'"
-        >
-          <component :is="item.icon" :size="17" :stroke-width="1.8" :class="isActive(item.to) ? 'text-violet-300' : 'text-zinc-500 group-hover:text-zinc-300'" />
-          {{ item.name }}
+      <p class="nav-label">Workspace</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <RouterLink v-for="item in nav" :key="item.name" :to="item.to" class="nav-item" :class="{ active: isActive(item.to) }" :title="collapsed ? item.name : undefined">
+          <component :is="item.icon" :size="18" :stroke-width="1.7" />
+          <span>{{ item.name }}</span>
         </RouterLink>
       </nav>
 
-      <div class="space-y-1 border-t border-white/[0.07] pt-4">
-        <a href="/" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-xl px-3.5 py-3 text-xs font-medium text-zinc-500 transition hover:bg-white/[0.035] hover:text-zinc-200">
-          <ExternalLink :size="18" /> View Website
-        </a>
-        <button @click="logout" class="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-xs font-medium text-zinc-500 transition hover:bg-rose-400/[0.05] hover:text-rose-200">
-          <LogOut :size="18" /> Logout
-        </button>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" rel="noopener" class="nav-item"><ExternalLink :size="18" /><span>View website</span></a>
+        <button type="button" class="nav-item logout" @click="logout"><LogOut :size="18" /><span>Logout</span></button>
       </div>
     </aside>
 
-    <div class="min-w-0 flex-1">
-      <div class="admin-mobile-bar sticky top-0 z-40 flex h-[68px] items-center justify-between border-b border-white/[0.07] px-5 backdrop-blur-xl lg:hidden">
-        <div class="flex items-center gap-3">
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-xs font-bold text-white">ZA</span>
-          <div>
-            <p class="text-xs font-bold tracking-[0.12em] text-zinc-100">ZABIULLAH AZAMI</p>
-            <p class="mt-0.5 text-[10px] text-zinc-500">Admin workspace</p>
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="mobile-menu-button" type="button" :aria-expanded="open" aria-label="Toggle admin menu" @click="open = !open">
+          <X v-if="open" :size="20" /><Menu v-else :size="20" />
+        </button>
+
+        <div class="page-context">
+          <div class="breadcrumbs"><RouterLink to="/admin">Admin</RouterLink><span>/</span><strong>{{ pageTitle }}</strong></div>
+          <h2>{{ pageTitle }}</h2>
+        </div>
+
+        <form class="top-search" role="search" @submit.prevent="submitSearch">
+          <Search :size="16" />
+          <input v-model="search" type="search" aria-label="Search admin pages" placeholder="Search" />
+          <kbd>⌘ K</kbd>
+        </form>
+
+        <button class="icon-button" type="button" aria-label="Messages" @click="router.push('/admin/messages')"><Bell :size="18" /></button>
+
+        <div class="profile-menu-wrap">
+          <button class="profile-button" type="button" :aria-expanded="profileOpen" @click="profileOpen = !profileOpen">
+            <span class="profile-avatar">ZA</span><span class="profile-name">Zabiullah</span>
+          </button>
+          <div v-if="profileOpen" class="profile-menu">
+            <RouterLink to="/admin/profile" @click="profileOpen=false"><User :size="16" /> Profile</RouterLink>
+            <RouterLink to="/admin/profile" @click="profileOpen=false"><Settings :size="16" /> Settings</RouterLink>
+            <button type="button" @click="logout"><LogOut :size="16" /> Logout</button>
           </div>
         </div>
-        <button @click="open = !open" :aria-expanded="open" aria-label="Toggle admin menu" class="grid h-10 w-10 place-items-center rounded-xl border border-white/[0.08] text-zinc-300 transition hover:bg-white/[0.04]">
-          <X v-if="open" :size="20" />
-          <Menu v-else :size="20" />
-        </button>
-      </div>
-      <div v-if="open" class="admin-mobile-menu space-y-1 border-b border-white/[0.07] px-4 py-3 lg:hidden">
-        <RouterLink
-          v-for="item in nav"
-          :key="item.to"
-          :to="item.to"
-          @click="open = false"
-          class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition"
-          :class="isActive(item.to) ? 'bg-violet-400/10 text-violet-200' : 'text-zinc-400 hover:bg-white/[0.035] hover:text-white'"
-        >
-          <component :is="item.icon" :size="17" /> {{ item.name }}
-        </RouterLink>
-        <a href="/" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-zinc-400 hover:bg-white/[0.035] hover:text-white">
-          <ExternalLink :size="17" /> View Website
-        </a>
-        <button @click="logout" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-zinc-400 hover:bg-rose-400/[0.05] hover:text-rose-200">
-          <LogOut :size="17" /> Logout
-        </button>
+      </header>
+
+      <div v-if="open" class="mobile-drawer">
+        <RouterLink v-for="item in nav" :key="item.name" :to="item.to" class="nav-item" :class="{ active: isActive(item.to) }" @click="open=false"><component :is="item.icon" :size="18" /><span>{{ item.name }}</span></RouterLink>
+        <a href="/" target="_blank" rel="noopener" class="nav-item"><ExternalLink :size="18" /><span>View website</span></a>
       </div>
 
-      <main class="p-4 sm:p-7 lg:p-9">
-        <RouterView />
-      </main>
+      <main class="admin-main"><RouterView /></main>
     </div>
   </div>
 </template>
 
 <style scoped>
-.admin-shell {
-  background:
-    radial-gradient(ellipse at 78% 6%, rgba(109, 78, 171, 0.1), transparent 34rem),
-    linear-gradient(135deg, #101018 0%, #111019 55%, #100f17 100%);
-}
-.admin-sidebar {
-  background:
-    radial-gradient(ellipse at 2% 0%, rgba(108, 73, 176, 0.1), transparent 19rem),
-    rgba(12, 12, 19, 0.96);
-}
-.admin-mobile-bar,
-.admin-mobile-menu {
-  background: rgba(12, 12, 19, 0.94);
-}
+.admin-shell { --sidebar-width: 260px; display:flex; min-height:100vh; background:#000; color:#fff; }
+.admin-shell.is-collapsed { --sidebar-width:78px; }
+.admin-sidebar { position:sticky; top:0; z-index:50; display:flex; width:var(--sidebar-width); height:100vh; flex-direction:column; flex-shrink:0; border-right:1px solid #252525; background:#080808; transition:width 220ms ease; }
+.sidebar-brand { position:relative; display:flex; height:82px; align-items:center; border-bottom:1px solid #252525; padding:0 18px; }
+.brand-lockup { display:flex; min-width:0; align-items:center; gap:12px; color:#fff; text-decoration:none; }
+.brand-mark { display:grid; width:42px; height:42px; flex:0 0 auto; place-items:center; border:1px solid #333; border-radius:12px; background:#101010; font-family:var(--font-mono); font-size:11px; font-weight:700; }
+.brand-copy { display:grid; gap:4px; white-space:nowrap; }
+.brand-copy strong { font-size:10px; letter-spacing:.13em; }.brand-copy span { color:#707070;font-size:9px;letter-spacing:.16em }
+.collapse-button { position:absolute; right:-13px; display:grid; width:26px; height:26px; place-items:center; border:1px solid #252525; border-radius:999px; background:#101010; color:#a0a0a0; cursor:pointer; }
+.nav-label { margin:24px 18px 10px; color:#707070;font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase }
+.sidebar-nav { display:grid; gap:4px; padding:0 12px; }.sidebar-footer { display:grid; gap:4px; margin-top:auto; border-top:1px solid #252525; padding:12px }
+.nav-item { display:flex; height:44px; align-items:center; gap:12px; border:1px solid transparent; border-radius:10px; padding:0 12px; color:#707070; font-size:13px; text-decoration:none; transition:all 180ms ease; cursor:pointer; background:transparent; width:100%; }
+.nav-item:hover { border-color:#252525; background:#101010; color:#fff }.nav-item.active { border-color:#303030; background:#141414; color:#fff; box-shadow:inset 2px 0 0 #fff }.nav-item.logout:hover { color:#fff }
+.admin-workspace { min-width:0; flex:1; }
+.admin-topbar { position:sticky; top:0; z-index:40; display:flex;height:82px;align-items:center;gap:12px;border-bottom:1px solid #252525;background:rgba(0,0,0,.92);padding:0 32px;backdrop-filter:blur(16px) }
+.page-context { min-width:150px }.breadcrumbs { display:flex;align-items:center;gap:6px;color:#707070;font-family:var(--font-mono);font-size:8px;text-transform:uppercase;letter-spacing:.12em }.breadcrumbs a{color:#707070;text-decoration:none}.breadcrumbs strong{color:#a0a0a0;font-weight:500}.page-context h2{margin:5px 0 0;font-size:16px;letter-spacing:-.02em}
+.top-search { display:flex;height:40px;min-width:180px;max-width:300px;flex:1;align-items:center;gap:9px;margin-left:auto;border:1px solid #252525;border-radius:10px;background:#080808;padding:0 11px;color:#707070 }.top-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px}.top-search input::placeholder{color:#707070}.top-search kbd{border:1px solid #252525;border-radius:5px;padding:2px 5px;color:#707070;font-family:var(--font-mono);font-size:8px}
+.icon-button,.mobile-menu-button { display:grid;width:40px;height:40px;flex:0 0 auto;place-items:center;border:1px solid #252525;border-radius:10px;background:#080808;color:#a0a0a0;cursor:pointer }.icon-button:hover,.mobile-menu-button:hover{color:#fff;border-color:#3d3d3d}.mobile-menu-button{display:none}
+.profile-menu-wrap { position:relative }.profile-button{display:flex;height:42px;align-items:center;gap:9px;border:0;background:transparent;color:#fff;cursor:pointer}.profile-avatar{display:grid;width:34px;height:34px;place-items:center;border:1px solid #333;border-radius:999px;background:#141414;font-family:var(--font-mono);font-size:9px}.profile-name{font-size:12px}.profile-menu{position:absolute;top:48px;right:0;width:180px;border:1px solid #252525;border-radius:12px;background:#101010;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.5)}.profile-menu a,.profile-menu button{display:flex;width:100%;height:38px;align-items:center;gap:9px;border:0;border-radius:8px;background:transparent;padding:0 10px;color:#a0a0a0;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}.profile-menu a:hover,.profile-menu button:hover{background:#141414;color:#fff}
+.admin-main { min-height:calc(100vh - 82px); padding:32px 36px 48px; }.mobile-drawer{display:none}
+.is-collapsed .brand-copy,.is-collapsed .nav-label,.is-collapsed .nav-item span{display:none}.is-collapsed .sidebar-brand{justify-content:center;padding:0}.is-collapsed .brand-lockup{gap:0}.is-collapsed .nav-item{justify-content:center;padding:0}.is-collapsed .collapse-button{right:-13px}
+@media(max-width:1024px){.admin-sidebar{display:none}.admin-shell{--sidebar-width:0}.admin-topbar{height:68px;padding:0 18px}.mobile-menu-button{display:grid}.page-context{min-width:0}.page-context h2{display:none}.top-search{max-width:none}.admin-main{min-height:calc(100vh - 68px);padding:24px 18px 40px}.mobile-drawer{position:fixed;z-index:45;top:68px;left:0;display:grid;width:min(300px,calc(100vw - 32px));height:calc(100vh - 68px);align-content:start;gap:4px;border-right:1px solid #252525;background:#080808;padding:14px;box-shadow:20px 0 60px rgba(0,0,0,.6)}}
+@media(max-width:640px){.profile-name,.top-search kbd,.icon-button{display:none}.top-search{min-width:100px}.admin-topbar{gap:8px}.breadcrumbs{display:none}.page-context{flex:1}.admin-main{padding:20px 14px 32px}.profile-button{width:34px;padding:0}.profile-avatar{width:34px}}
 </style>

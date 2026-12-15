@@ -44,8 +44,8 @@ onMounted(load)
 </script>
 
 <template>
-  <div>
-    <div class="flex items-start justify-between gap-4 mb-8">
+  <div class="admin-page">
+    <div class="admin-page-header">
       <div>
         <p class="section-label">Manage</p>
         <h1 class="text-3xl font-bold">Skills</h1>
@@ -54,14 +54,14 @@ onMounted(load)
       <button class="btn-primary !py-3" @click="openCat()"><Plus :size="18" /> Add Category</button>
     </div>
 
-    <p v-if="error" class="mb-4 text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 text-sm">{{ error }}</p>
+    <p v-if="error" class="mb-4 text-white bg-white/[0.05] border border-[#252525] rounded-lg px-4 py-3 text-sm">{{ error }}</p>
 
     <div v-if="showCat" class="card-surface p-6 mb-6">
       <div class="flex items-center justify-between mb-5"><h2 class="text-lg font-semibold">{{ catForm.id ? 'Edit Category' : 'New Category' }}</h2><button @click="showCat=false" class="text-zinc-400 hover:text-white"><X :size="20" /></button></div>
       <div class="grid md:grid-cols-3 gap-4">
         <div class="md:col-span-1"><label class="field-label">Name</label><input v-model="catForm.name" class="field-input" /></div>
         <div><label class="field-label">Sort order</label><input v-model.number="catForm.sort_order" type="number" class="field-input" /></div>
-        <label class="flex items-center gap-3 text-sm text-zinc-300 mt-7"><input type="checkbox" v-model="catForm.is_visible" class="accent-violet-500" /> Visible</label>
+        <label class="flex items-center gap-3 text-sm text-zinc-300 mt-7"><input type="checkbox" v-model="catForm.is_visible" class="accent-white" /> Visible</label>
       </div>
       <div class="mt-5 flex gap-3"><button class="btn-primary !py-3" @click="saveCat">Save</button><button class="btn-secondary !py-3" @click="showCat=false">Cancel</button></div>
     </div>
@@ -76,7 +76,7 @@ onMounted(load)
         </div>
         <div><label class="field-label">Name</label><input v-model="skillForm.name" class="field-input" /></div>
         <div><label class="field-label">Sort order</label><input v-model.number="skillForm.sort_order" type="number" class="field-input" /></div>
-        <label class="flex items-center gap-3 text-sm text-zinc-300 mt-7"><input type="checkbox" v-model="skillForm.is_visible" class="accent-violet-500" /> Visible</label>
+        <label class="flex items-center gap-3 text-sm text-zinc-300 mt-7"><input type="checkbox" v-model="skillForm.is_visible" class="accent-white" /> Visible</label>
       </div>
       <div class="mt-5 flex gap-3"><button class="btn-primary !py-3" @click="saveSkill">Save</button><button class="btn-secondary !py-3" @click="showSkill=false">Cancel</button></div>
     </div>
@@ -88,21 +88,21 @@ onMounted(load)
           <div>
             <div class="flex items-center gap-3">
               <h2 class="text-xl font-semibold">{{ cat.name }}</h2>
-              <span class="text-xs px-2 py-1 rounded-full" :class="cat.is_visible ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/5 text-zinc-400'">{{ cat.is_visible ? 'Visible' : 'Hidden' }}</span>
+              <span class="text-xs px-2 py-1 rounded-full" :class="cat.is_visible ? 'bg-white/[0.05] text-white' : 'bg-white/[0.05] text-zinc-400'">{{ cat.is_visible ? 'Visible' : 'Hidden' }}</span>
             </div>
             <p class="text-zinc-500 text-sm mt-1">{{ (cat.skills || []).length }} skills</p>
           </div>
           <div class="flex items-center gap-2">
             <button @click="openSkill(cat.id)" class="btn-secondary !py-2 !px-3 !text-sm"><Plus :size="15" /> Skill</button>
-            <button @click="openCat(cat)" class="p-2 rounded-lg border border-white/10 text-zinc-300 hover:text-white"><Pencil :size="16" /></button>
-            <button @click="askDelCat(cat.id)" class="p-2 rounded-lg border border-white/10 text-zinc-300 hover:text-red-300"><Trash2 :size="16" /></button>
+            <button @click="openCat(cat)" class="p-2 rounded-lg border border-[#252525] text-zinc-300 hover:text-white"><Pencil :size="16" /></button>
+            <button @click="askDelCat(cat.id)" class="p-2 rounded-lg border border-[#252525] text-zinc-300 hover:text-white"><Trash2 :size="16" /></button>
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
-          <div v-for="s in (cat.skills || [])" :key="s.id" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] border border-white/8 text-sm">
+          <div v-for="s in (cat.skills || [])" :key="s.id" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] border border-[#252525] text-sm">
             <span>{{ s.name }}</span>
             <button @click="openSkill(cat.id, s)" class="text-zinc-400 hover:text-white"><Pencil :size="14" /></button>
-            <button @click="askDelSkill(s.id)" class="text-zinc-400 hover:text-red-300"><Trash2 :size="14" /></button>
+            <button @click="askDelSkill(s.id)" class="text-zinc-400 hover:text-white"><Trash2 :size="14" /></button>
           </div>
           <p v-if="!(cat.skills || []).length" class="text-zinc-500 text-sm">No skills in this category.</p>
         </div>

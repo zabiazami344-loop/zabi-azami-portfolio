@@ -30,8 +30,8 @@ onMounted(load)
 </script>
 
 <template>
-  <div>
-    <div class="mb-8">
+  <div class="admin-page">
+    <div class="admin-page-header">
       <p class="section-label">Manage</p>
       <h1 class="text-3xl font-bold">Profile</h1>
       <p class="text-zinc-400 mt-2">Update your public portfolio information.</p>
@@ -39,8 +39,8 @@ onMounted(load)
 
     <p v-if="loading" class="text-zinc-400">Loading...</p>
     <div v-else class="space-y-6">
-      <p v-if="error" class="text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 text-sm">{{ error }}</p>
-      <p v-if="success" class="text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-4 py-3 text-sm">{{ success }}</p>
+      <p v-if="error" class="text-white bg-[#141414] border border-[#252525] rounded-lg px-4 py-3 text-sm">{{ error }}</p>
+      <p v-if="success" class="text-white bg-[#141414] border border-[#252525] rounded-lg px-4 py-3 text-sm">{{ success }}</p>
 
       <div class="card-surface p-6">
         <h2 class="text-lg font-semibold mb-5">Basic Information</h2>
@@ -69,8 +69,8 @@ onMounted(load)
             <div class="md:col-span-5"><label class="field-label">URL</label><input v-model="link.url" class="field-input" placeholder="https://..." /></div>
             <div class="md:col-span-2"><label class="field-label">Icon key</label><input v-model="link.icon" class="field-input" placeholder="github" /></div>
             <div class="md:col-span-2 flex gap-2">
-              <label class="flex items-center gap-2 text-sm text-zinc-300 pb-3"><input type="checkbox" v-model="link.is_visible" class="accent-violet-500" /> Visible</label>
-              <button @click="removeLink(i)" class="p-3 rounded-lg border border-white/10 text-zinc-400 hover:text-red-300 ml-auto"><Trash2 :size="16" /></button>
+              <label class="flex items-center gap-2 text-sm text-zinc-300 pb-3"><input type="checkbox" v-model="link.is_visible" class="accent-white" /> Visible</label>
+              <button @click="removeLink(i)" class="p-3 rounded-lg border border-[#252525] text-zinc-400 hover:text-white ml-auto"><Trash2 :size="16" /></button>
             </div>
           </div>
           <p v-if="!form.social_links.length" class="text-zinc-500 text-sm">No social links added.</p>

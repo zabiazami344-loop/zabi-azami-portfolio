@@ -1,0 +1,128 @@
+/* Shared layout rules for every admin route. */
+.admin-shell,
+.admin-shell * { box-sizing: border-box; }
+
+.admin-page { min-width: 0; }
+.admin-page-header { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:28px; }
+.admin-page-header > div { min-width:0; }
+.admin-page-header h1 { margin:0; font-size:clamp(30px,4vw,42px); letter-spacing:-.04em; }
+.admin-page-header p:last-child { margin:8px 0 0; color:#707070; font-size:13px; }
+.admin-page-header .section-label { margin-bottom:12px; }
+.admin-page-header > button { flex:0 0 auto; }
+
+.admin-shell .admin-main { width: 100%; min-width: 0; }
+.admin-shell .admin-main > div { width: 100%; max-width: 1180px; margin-inline: auto; }
+
+.admin-shell .section-label { margin: 0 0 14px; color: #a0a0a0; font-size: 9px; }
+.admin-shell .section-label::before { width: 28px; background: #a0a0a0; }
+.admin-shell h1 { line-height: 1.05; }
+
+.admin-shell .card-surface,
+.admin-shell .messages-panel,
+.admin-shell .detail-panel,
+.admin-shell .inbox-panel {
+  border: 1px solid #252525;
+  border-radius: 14px;
+  background: #101010;
+  box-shadow: none;
+}
+.admin-shell .card-surface:hover { transform: none; border-color: #252525; background: #101010; box-shadow: none; }
+
+.admin-shell .btn,
+.admin-shell .btn-primary,
+.admin-shell .btn-secondary,
+.admin-shell .btn-outline {
+  display: inline-flex;
+  min-height: 40px;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.admin-shell .btn-primary {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: none;
+}
+.admin-shell .btn-primary:hover { border-color: #dcdcdc; background: #dcdcdc; color: #000000; box-shadow: none; }
+.admin-shell .btn-secondary,
+.admin-shell .btn-outline {
+  border: 1px solid #252525;
+  background: #080808;
+  color: #d4d4d4;
+}
+.admin-shell .btn-secondary:hover,
+.admin-shell .btn-outline:hover { border-color: #3d3d3d; background: #141414; color: #ffffff; }
+.admin-shell button:disabled { cursor: wait; opacity: .55; }
+
+.admin-shell .field-label { min-height: 12px; margin-bottom: 7px; color: #a0a0a0; font-size: 8.5px; }
+.admin-shell .field-input {
+  height: 44px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #252525;
+  border-radius: 9px;
+  background: #080808;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+.admin-shell textarea.field-input { height: auto; min-height: 96px; }
+.admin-shell .field-input:focus { border-color: #777777; background: #080808; box-shadow: 0 0 0 3px rgba(255,255,255,.05); }
+.admin-shell .field-input::placeholder { color: #555555; }
+
+.admin-shell input[type="checkbox"] { width: 16px; height: 16px; accent-color: #ffffff; }
+.admin-shell select.field-input { appearance: auto; }
+
+.admin-shell [class*="grid"] > * { min-width: 0; }
+.admin-shell img { max-width: 100%; }
+
+.admin-shell .divide-y > * + * { border-top-color: #252525; }
+
+@media (max-width: 1024px) {
+  .admin-shell .admin-main { padding: 24px 18px 40px; }
+}
+
+/* Page-specific alignment normalization */
+.messages-page .inbox-panel > div:first-child label { position: relative; }
+.messages-page .inbox-panel > div:first-child label > svg { left: 14px; }
+.messages-page .inbox-panel input[type="search"] { height: 44px; padding-left: 44px; }
+.messages-page .inbox-panel [class*="justify-between"] > span:last-child { white-space: nowrap; }
+.messages-page .message-detail footer a,
+.messages-page .message-detail footer button { min-height: 40px; }
+
+.admin-page .flex.items-start.justify-between { align-items: flex-start; }
+.admin-page .card-surface [class*="divide-y"] > div { min-width: 0; }
+.admin-page .card-surface [class*="divide-y"] > div > div { min-width: 0; }
+
+@media (max-width: 640px) {
+  .admin-shell .admin-main { padding: 20px 14px 32px; }
+  .admin-page [class*="justify-between"] { flex-wrap:wrap; }
+  .admin-page .card-surface { min-width:0; }
+  .admin-page .divide-y > div { flex-wrap:wrap; }
+  .admin-page .divide-y > div > div:last-child { margin-left:auto; }
+  .admin-page-header { align-items:flex-start; }
+  .admin-page-header > button { min-width:42px; padding-inline:12px; }
+  .admin-page-header h1 { font-size:32px; }
+  .admin-shell .admin-main > div { max-width: 100%; }
+  .admin-shell .card-surface { padding: 16px; }
+  .admin-shell .grid { grid-template-columns: minmax(0,1fr); }
+  .admin-shell [class*="md:grid-cols"],
+  .admin-shell [class*="sm:grid-cols"],
+  .admin-shell [class*="lg:grid-cols"] { grid-template-columns: minmax(0,1fr); }
+  .admin-shell [class*="md:col-span"],
+  .admin-shell [class*="sm:col-span"],
+  .admin-shell [class*="lg:col-span"] { grid-column: auto; }
+  .admin-shell .btn,
+  .admin-shell .btn-primary,
+  .admin-shell .btn-secondary,
+  .admin-shell .btn-outline { min-height: 42px; }
+}
