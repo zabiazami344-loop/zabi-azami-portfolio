@@ -45,13 +45,13 @@ onMounted(load)
 
 <template>
   <div>
-    <div class="flex items-start justify-between gap-4 mb-8">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
         <p class="section-label">Manage</p>
         <h1 class="text-3xl font-bold">Skills</h1>
-        <p class="text-zinc-400 mt-2">Organize skill categories and skills.</p>
+        <p class="mt-2 text-zinc-400">Organize skill categories and skills.</p>
       </div>
-      <button class="btn-primary !py-3" @click="openCat()"><Plus :size="18" /> Add Category</button>
+      <button class="btn-primary w-full !py-3 sm:w-auto" @click="openCat()"><Plus :size="18" /> Add Category</button>
     </div>
 
     <p v-if="error" class="mb-4 text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3 text-sm">{{ error }}</p>
@@ -84,23 +84,23 @@ onMounted(load)
     <div v-if="loading" class="text-zinc-400">Loading...</div>
     <div v-else class="space-y-5">
       <div v-for="cat in categories" :key="cat.id" class="card-surface p-6">
-        <div class="flex items-start justify-between gap-4 mb-5">
-          <div>
-            <div class="flex items-center gap-3">
+        <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-3">
               <h2 class="text-xl font-semibold">{{ cat.name }}</h2>
               <span class="text-xs px-2 py-1 rounded-full" :class="cat.is_visible ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/5 text-zinc-400'">{{ cat.is_visible ? 'Visible' : 'Hidden' }}</span>
             </div>
             <p class="text-zinc-500 text-sm mt-1">{{ (cat.skills || []).length }} skills</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button @click="openSkill(cat.id)" class="btn-secondary !py-2 !px-3 !text-sm"><Plus :size="15" /> Skill</button>
             <button @click="openCat(cat)" class="p-2 rounded-lg border border-white/10 text-zinc-300 hover:text-white"><Pencil :size="16" /></button>
             <button @click="askDelCat(cat.id)" class="p-2 rounded-lg border border-white/10 text-zinc-300 hover:text-red-300"><Trash2 :size="16" /></button>
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
-          <div v-for="s in (cat.skills || [])" :key="s.id" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] border border-white/8 text-sm">
-            <span>{{ s.name }}</span>
+          <div v-for="s in (cat.skills || [])" :key="s.id" class="inline-flex max-w-full items-center gap-2 rounded-lg border border-white/8 bg-white/[0.04] px-3 py-2 text-sm">
+            <span class="min-w-0 break-words [overflow-wrap:anywhere]">{{ s.name }}</span>
             <button @click="openSkill(cat.id, s)" class="text-zinc-400 hover:text-white"><Pencil :size="14" /></button>
             <button @click="askDelSkill(s.id)" class="text-zinc-400 hover:text-red-300"><Trash2 :size="14" /></button>
           </div>
