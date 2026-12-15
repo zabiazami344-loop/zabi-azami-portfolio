@@ -1920,6 +1920,9 @@ textarea.field-input {
   .hero-actions .btn {
     width: 100%;
   }
+  .hero-actions .btn-primary {
+    display: none;
+  }
   .hero-stage {
     min-height: 470px;
   }
