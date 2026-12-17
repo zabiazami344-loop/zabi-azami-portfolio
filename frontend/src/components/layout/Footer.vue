@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
@@ -9,11 +9,14 @@ import { useSiteData } from '@/data/useSiteData'
  * Data-driven, accessible footer for the public site.
  * Edit the arrays below to update navigation, socials, and contact details.
  */
-const { profile } = useSiteData()
+const props = defineProps({
+  revealed: {
+    type: Boolean,
+    default: false,
+  },
+})
 
-const footerRef = ref(null)
-const isVisible = ref(false)
-let observer
+const { profile } = useSiteData()
 
 const year = new Date().getFullYear()
 
@@ -74,34 +77,15 @@ const handleNavClick = (event, href) => {
   window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth' })
   window.history.replaceState(null, '', href)
 }
-
-onMounted(() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduceMotion) {
-    isVisible.value = true
-    return
-  }
-
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        isVisible.value = true
-        observer?.disconnect()
-      }
-    },
-    { threshold: 0.15 }
-  )
-
-  if (footerRef.value) observer.observe(footerRef.value)
-})
-
-onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
   <footer
-    ref="footerRef"
-    class="relative overflow-hidden border-t border-white/10 bg-[#080808] text-white"
+    :inert="!props.revealed"
+    :class="[
+      'site-footer border-t border-white/10 bg-[#080808] text-white',
+      props.revealed ? 'site-footer--revealed' : '',
+    ]"
     aria-labelledby="footer-brand-name"
   >
     <!-- Subtle top accent line (edit via-emerald-400/40 to change accent) -->
@@ -115,7 +99,7 @@ onBeforeUnmount(() => observer?.disconnect())
         :class="[
           'grid gap-12 py-16 sm:py-18 lg:grid-cols-12 lg:gap-8 lg:py-20',
           'transition-all duration-700 motion-reduce:transition-none',
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
+          props.revealed ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
         ]"
       >
         <!-- Brand / CTA -->
@@ -275,39 +259,37 @@ onBeforeUnmount(() => observer?.disconnect())
           </dl>
         </div>
       </div>
+    </div>
 
-      <!-- Full-width outlined watermark: SVG scales to container so the name is never clipped. -->
-      <div class="footer-watermark pointer-events-none relative -mt-2 select-none pb-2 sm:pb-4" aria-hidden="true">
-        <svg
-          class="block h-auto w-full"
-          viewBox="0 0 1200 140"
-          preserveAspectRatio="xMinYMax meet"
-          role="presentation"
-          focusable="false"
+    <!-- Full-width outlined watermark: SVG scales to container so the name is never clipped. -->
+    <div
+      :class="['footer-watermark pointer-events-none relative -mt-2 select-none pb-2 sm:pb-4', props.revealed ? 'footer-watermark--visible' : '']"
+      aria-hidden="true"
+    >
+      <svg
+        class="block h-auto w-full"
+        viewBox="0 0 1200 140"
+        preserveAspectRatio="xMinYMax meet"
+        role="presentation"
+        focusable="false"
+      >
+        <text
+          x="0"
+          y="112"
+          textLength="1200"
+          lengthAdjust="spacingAndGlyphs"
+          class="footer-watermark-text"
         >
-          <text
-            x="0"
-            y="112"
-            textLength="1200"
-            lengthAdjust="spacingAndGlyphs"
-            class="footer-watermark-text"
-          >
-            ZABIULLAH AZAMI
-          </text>
-        </svg>
-        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] to-transparent"></div>
-      </div>
+          ZABIULLAH AZAMI
+        </text>
+      </svg>
+      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] to-transparent"></div>
+    </div>
 
+    <div class="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
       <!-- Bottom bar -->
       <div class="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-5 text-[12px] leading-6 text-[#8a8a8a] sm:flex-row sm:items-center">
         <p>© {{ year }} {{ profile.name }}. All rights reserved.</p>
-        <p class="text-[#7f7f7f]">
-          Built with
-          <span class="text-[#b5b5b5]">Vue 3</span>,
-          <span class="text-[#b5b5b5]">Tailwind CSS</span>
-          &amp;
-          <span class="text-[#b5b5b5]">Vite</span>.
-        </p>
       </div>
     </div>
   </footer>
@@ -322,10 +304,51 @@ onBeforeUnmount(() => observer?.disconnect())
   font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 132px;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.08em;
   fill: transparent;
   stroke: rgba(255, 255, 255, 0.11);
   stroke-width: 1;
+  transition: letter-spacing 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.footer-watermark {
+  opacity: 0;
+  transform: translate3d(0, 3rem, 0) scale(0.98);
+  transform-origin: center center;
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-watermark--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.footer-watermark--visible .footer-watermark-text {
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-watermark,
+  .footer-watermark-text {
+    opacity: 1;
+    transform: none;
+    letter-spacing: 0.01em;
+    transition: none;
+  }
 }
 
 @media (min-width: 640px) {
