@@ -1,9 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 import { Monitor, Server, Database, Cloud, FlaskConical, Layers, Sparkles } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
 import SectionHeading from '@/components/home/SectionHeading.vue'
 
 const { skillCategories } = useSiteData()
+const expandedCategories = ref(new Set())
+
+const toggleCategory = (categoryName) => {
+  const updatedCategories = new Set(expandedCategories.value)
+  if (updatedCategories.has(categoryName)) updatedCategories.delete(categoryName)
+  else updatedCategories.add(categoryName)
+  expandedCategories.value = updatedCategories
+}
 
 const iconMap = {
   Frontend: Monitor,
@@ -42,9 +51,26 @@ const iconMap = {
 
           <h3>{{ category.name }}</h3>
 
-          <div class="tag-list">
-            <span v-for="skill in category.skills" :key="skill" class="tag">{{ skill }}</span>
+          <div :id="`skill-list-${index}`" class="tag-list">
+            <span
+              v-for="(skill, skillIndex) in category.skills"
+              :key="skill"
+              :class="['tag', { 'skill-tag--collapsed': skillIndex >= 3 && !expandedCategories.has(category.name) }]"
+            >
+              {{ skill }}
+            </span>
           </div>
+          <button
+            v-if="category.skills.length > 3"
+            type="button"
+            class="skill-expand-toggle"
+            :aria-expanded="expandedCategories.has(category.name)"
+            :aria-controls="`skill-list-${index}`"
+            @click="toggleCategory(category.name)"
+          >
+            <span v-if="expandedCategories.has(category.name)">Show less</span>
+            <span v-else>Show {{ category.skills.length - 3 }} more</span>
+          </button>
         </article>
       </div>
     </div>
