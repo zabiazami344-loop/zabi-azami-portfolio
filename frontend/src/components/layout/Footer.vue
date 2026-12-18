@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
@@ -9,16 +9,11 @@ import { useSiteData } from '@/data/useSiteData'
  * Data-driven, accessible footer for the public site.
  * Edit the arrays below to update navigation, socials, and contact details.
  */
-const props = defineProps({
-  revealed: {
-    type: Boolean,
-    default: false,
-  },
-})
-
 const { profile } = useSiteData()
+const footerRoot = ref(null)
 
 const year = new Date().getFullYear()
+let revealObserver
 
 // Primary footer navigation (smooth-scroll hash links on the home page).
 const navLinks = [
@@ -77,15 +72,32 @@ const handleNavClick = (event, href) => {
   window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth' })
   window.history.replaceState(null, '', href)
 }
+
+onMounted(() => {
+  const revealItems = footerRoot.value?.querySelectorAll('[data-footer-reveal]')
+  if (!revealItems) return
+
+  if (!('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-visible'))
+    return
+  }
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting)
+    })
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 })
+
+  revealItems.forEach((item) => revealObserver.observe(item))
+})
+
+onBeforeUnmount(() => revealObserver?.disconnect())
 </script>
 
 <template>
   <footer
-    :inert="!props.revealed"
-    :class="[
-      'site-footer border-t border-white/10 bg-[#080808] text-white',
-      props.revealed ? 'site-footer--revealed' : '',
-    ]"
+    ref="footerRoot"
+    class="site-footer border-t border-white/10 bg-[#080808] text-white"
     aria-labelledby="footer-brand-name"
   >
     <!-- Subtle top accent line (edit via-emerald-400/40 to change accent) -->
@@ -95,15 +107,9 @@ const handleNavClick = (event, href) => {
     ></div>
 
     <div class="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-      <div
-        :class="[
-          'grid gap-12 py-16 sm:py-18 lg:grid-cols-12 lg:gap-8 lg:py-20',
-          'transition-all duration-700 motion-reduce:transition-none',
-          props.revealed ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
-        ]"
-      >
+      <div class="grid gap-12 py-16 sm:py-18 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <!-- Brand / CTA -->
-        <div class="lg:col-span-5">
+        <div class="footer-reveal-item lg:col-span-5" data-footer-reveal>
           <RouterLink
             to="/"
             class="group inline-flex items-center gap-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#080808]"
@@ -150,7 +156,7 @@ const handleNavClick = (event, href) => {
         </div>
 
         <!-- Navigation -->
-        <div class="lg:col-span-3">
+        <div class="footer-reveal-item footer-reveal-item--second lg:col-span-3" data-footer-reveal>
           <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8a8a]">
             Navigate
           </p>
@@ -176,7 +182,7 @@ const handleNavClick = (event, href) => {
         </div>
 
         <!-- Connect -->
-        <div class="lg:col-span-4">
+        <div class="footer-reveal-item footer-reveal-item--third lg:col-span-4" data-footer-reveal>
           <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8a8a]">
             Connect
           </p>
@@ -261,26 +267,28 @@ const handleNavClick = (event, href) => {
       </div>
     </div>
 
-    <!-- Full-width outlined watermark: SVG scales to container so the name is never clipped. -->
+    <!-- Centered outlined watermark with inset SVG margins to protect the full name. -->
     <div
-      :class="['footer-watermark pointer-events-none relative -mt-2 select-none pb-2 sm:pb-4', props.revealed ? 'footer-watermark--visible' : '']"
+      class="footer-reveal-item footer-reveal-item--watermark footer-watermark pointer-events-none relative -mt-2 select-none pb-2 sm:pb-4"
+      data-footer-reveal
       aria-hidden="true"
     >
       <svg
-        class="block h-auto w-full"
-        viewBox="0 0 1200 140"
-        preserveAspectRatio="xMinYMax meet"
+        class="footer-watermark-art block h-auto w-full"
+        viewBox="0 0 1400 140"
+        preserveAspectRatio="xMidYMax meet"
         role="presentation"
         focusable="false"
       >
         <text
-          x="0"
+          x="700"
           y="112"
-          textLength="1200"
+          text-anchor="middle"
+          textLength="1320"
           lengthAdjust="spacingAndGlyphs"
           class="footer-watermark-text"
         >
-          ZABIULLAH AZAMI
+          ZABIULLAH AZIMI
         </text>
       </svg>
       <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] to-transparent"></div>
@@ -288,7 +296,10 @@ const handleNavClick = (event, href) => {
 
     <div class="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
       <!-- Bottom bar -->
-      <div class="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-5 text-[12px] leading-6 text-[#8a8a8a] sm:flex-row sm:items-center">
+      <div
+        class="footer-reveal-item footer-reveal-item--last flex flex-col items-start justify-between gap-3 border-t border-white/10 py-5 text-[12px] leading-6 text-[#8a8a8a] sm:flex-row sm:items-center"
+        data-footer-reveal
+      >
         <p>© {{ year }} {{ profile.name }}. All rights reserved.</p>
       </div>
     </div>
@@ -304,56 +315,85 @@ const handleNavClick = (event, href) => {
   font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 132px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   fill: transparent;
-  stroke: rgba(255, 255, 255, 0.11);
-  stroke-width: 1;
-  transition: letter-spacing 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  stroke: #34d399;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
 }
 
 .site-footer {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 0;
-  max-height: 100vh;
-  max-height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
+  position: relative;
+  isolation: isolate;
 }
 
-.footer-watermark {
+.footer-reveal-item {
   opacity: 0;
-  transform: translate3d(0, 3rem, 0) scale(0.98);
-  transform-origin: center center;
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.1s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform 1.1s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
-.footer-watermark--visible {
+.footer-reveal-item.is-visible {
   opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.footer-reveal-item--second {
+  transition-delay: 140ms;
+}
+
+.footer-reveal-item--third {
+  transition-delay: 280ms;
+}
+
+.footer-reveal-item--watermark {
+  transition-delay: 180ms;
+}
+
+.footer-reveal-item--last {
+  transition-delay: 420ms;
+}
+
+.footer-reveal-item:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.footer-watermark-art {
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(0, 10px, 0) scale(0.99);
+  transition:
+    clip-path 1.8s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform 1.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+  transition-delay: 180ms;
+}
+
+.footer-watermark.is-visible .footer-watermark-art {
+  clip-path: inset(0 0 0 0);
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.footer-watermark--visible .footer-watermark-text {
-  letter-spacing: 0.01em;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .footer-watermark,
-  .footer-watermark-text {
+  .footer-reveal-item,
+  .footer-watermark {
     opacity: 1;
     transform: none;
-    letter-spacing: 0.01em;
+    transition: none;
+  }
+
+  .footer-watermark-art {
+    clip-path: none;
+    transform: none;
     transition: none;
   }
 }
 
 @media (min-width: 640px) {
   .footer-watermark-text {
-    stroke: rgba(255, 255, 255, 0.13);
+    letter-spacing: 0.035em;
+    stroke: #34d399;
   }
 }
 </style>
