@@ -1879,6 +1879,7 @@ textarea.field-input {
 }
 
 @media (max-width: 640px) {
+  .skills-grid,
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
   }
