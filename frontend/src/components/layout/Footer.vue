@@ -316,10 +316,8 @@ onBeforeUnmount(() => revealObserver?.disconnect())
   font-size: 132px;
   font-weight: 800;
   letter-spacing: 0.02em;
-  fill: transparent;
-  stroke: #34d399;
-  stroke-width: 1.4;
-  vector-effect: non-scaling-stroke;
+  fill: #34d399;
+  stroke: none;
 }
 
 .site-footer {
@@ -393,7 +391,6 @@ onBeforeUnmount(() => revealObserver?.disconnect())
 @media (min-width: 640px) {
   .footer-watermark-text {
     letter-spacing: 0.035em;
-    stroke: #34d399;
   }
 }
 </style>
