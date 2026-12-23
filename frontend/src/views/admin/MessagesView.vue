@@ -12,7 +12,11 @@ import {
   Trash2,
 } from '@lucide/vue'
 import api from '@/services/api'
+import { useToast } from '@/composables/useToast'
+import AdminAlert from '@/components/admin/AdminAlert.vue'
 import ConfirmDialog from '@/components/admin/ConfirmDialog.vue'
+
+const toast = useToast()
 
 const items = ref([])
 const loading = ref(true)
@@ -64,6 +68,7 @@ const load = async (silent = false) => {
     lastUpdated.value = new Date()
   } catch (e) {
     error.value = e.message
+    if (!silent) toast.error(e.message)
   } finally {
     loading.value = false
     requestPending = false
@@ -79,7 +84,10 @@ const openMsg = async (id) => {
     selected.value = data.data
     items.value = items.value.map(message => message.id === id ? { ...message, is_read: true } : message)
   } catch (e) {
-    if (request === selectionRequest) error.value = e.message
+    if (request === selectionRequest) {
+      error.value = e.message
+      toast.error(e.message)
+    }
   }
 }
 
@@ -88,9 +96,11 @@ const markRead = async (id) => {
     await api.patch(`/admin/messages/${id}/read`)
     items.value = items.value.map(message => message.id === id ? { ...message, is_read: true } : message)
     if (selected.value?.id === id) selected.value = { ...selected.value, is_read: true }
+    toast.success('Message marked as read.')
     await load(true)
   } catch (e) {
     error.value = e.message
+    toast.error(e.message)
   }
 }
 
@@ -105,8 +115,10 @@ const removeMsg = async () => {
     items.value = items.value.filter(message => message.id !== id)
     if (selected.value?.id === id) selected.value = null
     lastUpdated.value = new Date()
+    toast.success('Message deleted.')
   } catch (e) {
     error.value = e.message
+    toast.error(e.message)
   }
 }
 
@@ -163,10 +175,7 @@ onUnmounted(() => window.clearInterval(refreshTimer))
       </button>
     </header>
 
-    <div v-if="error" role="alert" class="flex items-start gap-3 rounded-xl border border-[#252525] bg-white/[0.05] px-4 py-3 text-sm text-white">
-      <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-white"></span>
-      <span>{{ error }}</span>
-    </div>
+    <AdminAlert :message="error" retry :loading="loading" @retry="load()" />
 
     <div class="inbox-layout">
       <section class="inbox-panel min-w-0 overflow-hidden rounded-2xl" aria-label="Message inbox">

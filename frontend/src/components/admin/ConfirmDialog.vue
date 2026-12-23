@@ -1,34 +1,79 @@
 <script setup>
+import { AlertTriangle } from '@lucide/vue'
+
 defineProps({
   show: Boolean,
-  title: { type: String, default: 'Confirm action' },
-  message: { type: String, default: 'Are you sure you want to continue?' },
+  title: { type: String, default: 'Confirm deletion' },
+  message: { type: String, required: true },
   confirmText: { type: String, default: 'Delete' },
-  cancelText: { type: String, default: 'Cancel' },
-  danger: { type: Boolean, default: true },
+  busy: Boolean,
 })
-defineEmits(['confirm', 'cancel'])
+defineEmits(['cancel', 'confirm'])
 </script>
 
 <template>
   <teleport to="body">
-    <div v-if="show" class="fixed inset-0 z-[100] flex items-center justify-center px-4">
-      <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="$emit('cancel')"></div>
-      <div class="relative w-full max-w-md rounded-2xl border border-[#252525] bg-[#101010] p-6 shadow-2xl">
-        <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" :class="danger ? 'bg-[#141414] text-white border border-[#252525]' : 'bg-[#141414] text-white border border-[#252525]'">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M3.86 16.77 9.18 3.86a2 2 0 0 1 3.64 0l5.32 12.91A2 2 0 0 1 16.3 20H5.7a2 2 0 0 1-1.84-3.23Z"/></svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-white">{{ title }}</h3>
-            <p class="text-sm text-zinc-400 mt-2 leading-6">{{ message }}</p>
-          </div>
-        </div>
-        <div class="mt-6 flex items-center justify-end gap-3">
-          <button @click="$emit('cancel')" class="px-4 py-2.5 rounded-lg border border-[#252525] text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-colors text-sm font-medium">{{ cancelText }}</button>
-          <button @click="$emit('confirm')" class="px-4 py-2.5 rounded-lg text-sm font-medium transition-colors" :class="danger ? 'bg-white text-black border border-white hover:bg-[#dcdcdc]' : 'bg-white text-black border border-white hover:bg-[#dcdcdc]'">{{ confirmText }}</button>
+    <div v-if="show" class="confirm-layer" role="dialog" aria-modal="true" :aria-label="title">
+      <div class="confirm-backdrop" @click="!busy && $emit('cancel')" />
+      <div class="confirm-panel">
+        <div class="confirm-icon"><AlertTriangle :size="20" /></div>
+        <h2>{{ title }}</h2>
+        <p>{{ message }}</p>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-cancel" :disabled="busy" @click="$emit('cancel')">Cancel</button>
+          <button type="button" class="confirm-delete" :disabled="busy" @click="$emit('confirm')">
+            {{ busy ? 'Deleting...' : confirmText }}
+          </button>
         </div>
       </div>
     </div>
   </teleport>
 </template>
+
+<style scoped>
+.confirm-layer {
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.confirm-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(4px); }
+.confirm-panel {
+  position: relative;
+  width: min(100%, 410px);
+  padding: 26px;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  background: #111;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.confirm-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  place-items: center;
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.18);
+  color: #f87171;
+}
+.confirm-panel h2 { margin: 0; font-size: 17px; font-weight: 600; color: #fff; }
+.confirm-panel p { margin: 9px 0 0; font-size: 13px; line-height: 1.6; color: #909090; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.confirm-cancel, .confirm-delete {
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm-cancel { border: 1px solid #2a2a2a; background: #080808; color: #d4d4d4; }
+.confirm-cancel:hover { border-color: #3d3d3d; color: #fff; }
+.confirm-delete { border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(185, 28, 28, 0.28); color: #fecaca; }
+.confirm-delete:hover:not(:disabled) { background: rgba(185, 28, 28, 0.45); }
+.confirm-delete:disabled, .confirm-cancel:disabled { opacity: 0.55; cursor: wait; }
+</style>

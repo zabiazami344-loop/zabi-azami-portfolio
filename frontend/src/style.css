@@ -1,10 +1,7 @@
 ﻿@import "tailwindcss";
 
-/* Keep the shipped public stylesheet monochrome: the disabled admin area and
-   the legacy standalone demo are not part of the public app. */
-@source not "./views/admin";
-@source not "./components/admin";
-@source not "./layouts/AdminLayout.vue";
+/* Scan both public and admin templates for Tailwind utilities; the legacy
+   standalone demo is not part of the app. */
 @source not "../portfolio-standalone.html";
 
 /* ==========================================================================
@@ -1587,9 +1584,15 @@ textarea.field-input {
   font-size: 12.5px;
   line-height: 1.7;
 }
+.form-status.is-success {
+  border-color: rgba(52, 211, 153, 0.28);
+  background: rgba(52, 211, 153, 0.08);
+  color: #a7f3d0;
+}
 .form-status.is-error {
-  border-color: #5a5a5a;
-  color: #ffffff;
+  border-color: rgba(248, 113, 113, 0.25);
+  background: rgba(127, 29, 29, 0.14);
+  color: #fca5a5;
 }
 
 /* --------------------------------------------------------------------------

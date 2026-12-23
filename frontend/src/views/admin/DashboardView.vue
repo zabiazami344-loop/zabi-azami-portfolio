@@ -1,24 +1,30 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { FolderKanban, Sparkles, Briefcase, Mail, CircleAlert, ArrowRight, RefreshCw } from '@lucide/vue'
+import { FolderKanban, Sparkles, Briefcase, Mail, ArrowRight } from '@lucide/vue'
 import api from '@/services/api'
+import AdminAlert from '@/components/admin/AdminAlert.vue'
+import SkeletonList from '@/components/admin/SkeletonList.vue'
 
 const stats = ref({ projects: 0, skills: 0, services: 0, messages: 0, unread_messages: 0 })
 const recentMessages = ref([])
 const loading = ref(true)
 const error = ref('')
 
-onMounted(async () => {
+const load = async () => {
+  loading.value = true
+  error.value = ''
   try {
     const { data } = await api.get('/admin/dashboard')
     stats.value = data.data.stats
     recentMessages.value = data.data.recent_messages || []
   } catch (err) {
-    error.value = ''
+    error.value = err.message || 'Could not load dashboard.'
   } finally {
     loading.value = false
   }
-})
+}
+
+onMounted(load)
 </script>
 
 <template>
@@ -32,9 +38,9 @@ onMounted(async () => {
       <div class="dashboard-status"><span></span> Workspace online</div>
     </header>
 
-    <div v-if="loading" class="dashboard-loading">
-      <RefreshCw :size="20" /> Loading dashboard...
-    </div>
+    <AdminAlert :message="error" retry :loading="loading" @retry="load" />
+
+    <SkeletonList v-if="loading" class="mb-[18px]" :rows="4" variant="stats" />
 
     <div v-else>
       <section class="dashboard-stats" aria-label="Portfolio statistics">
@@ -99,7 +105,6 @@ onMounted(async () => {
 .dashboard-header > div > p:last-child { margin: 12px 0 0; color: #707070; font-size: 15px; }
 .dashboard-status { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 4px; color: #707070; font-family: var(--font-mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
 .dashboard-status span { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 14px rgba(255,255,255,.55); }
-.dashboard-loading { display: flex; min-height: 220px; align-items: center; justify-content: center; gap: 10px; color: #707070; }
 .dashboard-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-bottom: 18px; }
 .stat-card { min-width: 0; padding: 28px; border: 1px solid #252525; border-radius: 18px; background: #101010; color: inherit; text-decoration: none; transition: transform 280ms cubic-bezier(.22,.7,.2,1),border-color 280ms ease,background 280ms ease,box-shadow 280ms ease; }
 .stat-card:hover { transform: translateY(-4px); border-color: #3d3d3d; background: #141414; box-shadow: 0 26px 64px rgba(0,0,0,.55); }

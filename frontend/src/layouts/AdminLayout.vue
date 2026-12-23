@@ -3,13 +3,17 @@ import { ref, computed } from 'vue'
 import { useRoute, useRouter, RouterLink, RouterView } from 'vue-router'
 import { LayoutDashboard, FolderKanban, Sparkles, Briefcase, User, Mail, LogOut, Menu, X, ExternalLink, Settings, Search, Bell, ChevronLeft, ChevronRight } from '@lucide/vue'
 import { authService } from '@/services/auth.service'
+import { useToast } from '@/composables/useToast'
+import ToastHost from '@/components/admin/ToastHost.vue'
 
 const route = useRoute()
 const router = useRouter()
+const toast = useToast()
 const open = ref(false)
 const collapsed = ref(false)
 const profileOpen = ref(false)
 const search = ref('')
+const loggingOut = ref(false)
 
 const nav = [
   { name: 'Dashboard', to: '/admin', icon: LayoutDashboard },
@@ -18,14 +22,16 @@ const nav = [
   { name: 'Services', to: '/admin/services', icon: Briefcase },
   { name: 'Messages', to: '/admin/messages', icon: Mail },
   { name: 'Profile', to: '/admin/profile', icon: User },
-  { name: 'Settings', to: '/admin/profile', icon: Settings },
+  { name: 'Settings', to: '/admin/settings', icon: Settings },
 ]
+
+const adminUser = computed(() => authService.getUser() || { name: 'Administrator' })
+const adminInitials = computed(() => adminUser.value.name?.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase() || 'ZA')
 
 const isActive = (to) => route.path === to
 const pageTitle = computed(() => {
-  const match = nav.find(item => item.to !== '/admin/profile' && isActive(item.to))
-  if (match) return match.name
-  return route.path === '/admin/profile' ? 'Profile' : 'Dashboard'
+  const match = nav.find(item => isActive(item.to))
+  return match ? match.name : 'Dashboard'
 })
 
 const submitSearch = () => {
@@ -36,8 +42,17 @@ const submitSearch = () => {
 }
 
 const logout = async () => {
-  await authService.logout()
-  router.push({ name: 'admin-login' })
+  if (loggingOut.value) return
+  loggingOut.value = true
+  try {
+    await authService.logout()
+    toast.success('Signed out successfully.')
+    router.push({ name: 'admin-login' })
+  } catch (err) {
+    toast.error(err.message || 'Could not sign out.')
+  } finally {
+    loggingOut.value = false
+  }
 }
 </script>
 
@@ -64,7 +79,7 @@ const logout = async () => {
 
       <div class="sidebar-footer">
         <a href="/" target="_blank" rel="noopener" class="nav-item"><ExternalLink :size="18" /><span>View website</span></a>
-        <button type="button" class="nav-item logout" @click="logout"><LogOut :size="18" /><span>Logout</span></button>
+        <button type="button" class="nav-item logout" :disabled="loggingOut" @click="logout"><LogOut :size="18" /><span>Logout</span></button>
       </div>
     </aside>
 
@@ -89,23 +104,25 @@ const logout = async () => {
 
         <div class="profile-menu-wrap">
           <button class="profile-button" type="button" :aria-expanded="profileOpen" @click="profileOpen = !profileOpen">
-            <span class="profile-avatar">ZA</span><span class="profile-name">Zabiullah</span>
+            <span class="profile-avatar">{{ adminInitials }}</span><span class="profile-name">{{ adminUser.name }}</span>
           </button>
           <div v-if="profileOpen" class="profile-menu">
             <RouterLink to="/admin/profile" @click="profileOpen=false"><User :size="16" /> Profile</RouterLink>
-            <RouterLink to="/admin/profile" @click="profileOpen=false"><Settings :size="16" /> Settings</RouterLink>
-            <button type="button" @click="logout"><LogOut :size="16" /> Logout</button>
+            <RouterLink to="/admin/settings" @click="profileOpen=false"><Settings :size="16" /> Settings</RouterLink>
+            <button type="button" :disabled="loggingOut" @click="logout"><LogOut :size="16" /> Logout</button>
           </div>
         </div>
       </header>
 
       <div v-if="open" class="mobile-drawer">
         <RouterLink v-for="item in nav" :key="item.name" :to="item.to" class="nav-item" :class="{ active: isActive(item.to) }" @click="open=false"><component :is="item.icon" :size="18" /><span>{{ item.name }}</span></RouterLink>
-        <a href="/" target="_blank" rel="noopener" class="nav-item"><ExternalLink :size="18" /><span>View website</span></a>
+        <a href="/" target="_blank" rel="noopener" class="nav-item" @click="open=false"><ExternalLink :size="18" /><span>View website</span></a>
+        <button type="button" class="nav-item logout" :disabled="loggingOut" @click="logout"><LogOut :size="18" /><span>Logout</span></button>
       </div>
 
       <main class="admin-main"><RouterView /></main>
     </div>
+    <ToastHost />
   </div>
 </template>
 

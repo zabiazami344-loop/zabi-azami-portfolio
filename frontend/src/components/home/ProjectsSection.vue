@@ -44,7 +44,7 @@ const { projects } = useSiteData()
 
           <div class="project-body">
             <h3>{{ project.title }}</h3>
-            <p>{{ project.description }}</p>
+            <p>{{ project.shortDescription || project.description }}</p>
 
             <div class="tag-list">
               <span v-for="tech in project.technologies" :key="tech" class="tag">{{ tech }}</span>

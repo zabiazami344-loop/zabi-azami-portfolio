@@ -1,6 +1,12 @@
 <script setup>
+import { onMounted } from 'vue'
 import Navbar from '@/components/layout/Navbar.vue'
 import Footer from '@/components/layout/Footer.vue'
+import { hydrateSiteData } from '@/data/useSiteData'
+
+onMounted(() => {
+  hydrateSiteData()
+})
 </script>
 
 <template>

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { Mail, MessageSquare, Send } from '@lucide/vue'
 import { useSiteData } from '@/data/useSiteData'
+import api from '@/services/api'
 import SectionHeading from '@/components/home/SectionHeading.vue'
 
 const { profile } = useSiteData()
@@ -9,6 +10,7 @@ const { profile } = useSiteData()
 const form = ref({ first_name: '', last_name: '', email: '', subject: '', message: '' })
 const errors = ref({})
 const status = ref({ type: '', message: '' })
+const sending = ref(false)
 
 const github = computed(() => profile.value.socials?.find((social) => social.icon === 'github')?.url || '#')
 const linkedin = computed(() => profile.value.socials?.find((social) => social.icon === 'linkedin')?.url || '#')
@@ -30,7 +32,7 @@ const validate = (values) => {
   return Object.keys(nextErrors).length === 0
 }
 
-const submit = () => {
+const submit = async () => {
   status.value = { type: '', message: '' }
 
   const payload = {
@@ -43,27 +45,22 @@ const submit = () => {
 
   if (!validate(payload)) return
 
-  const recipient = profile.value.email.trim()
-  if (!recipient) {
+  sending.value = true
+  try {
+    const { message } = await api.post('/contact', payload)
+    status.value = {
+      type: 'success',
+      message: message || 'Thanks for reaching out! Your message has been sent.',
+    }
+    form.value = { first_name: '', last_name: '', email: '', subject: '', message: '' }
+  } catch (err) {
+    errors.value = err.errors || {}
     status.value = {
       type: 'error',
-      message: 'The contact email is not configured yet. Add it to the profile data to enable email drafts.',
+      message: err.message || 'Could not send your message. Please try again.',
     }
-    return
-  }
-
-  const subject = payload.subject || `Portfolio inquiry from ${payload.first_name} ${payload.last_name}`
-  const body = [
-    `Name: ${payload.first_name} ${payload.last_name}`,
-    `Email: ${payload.email}`,
-    '',
-    payload.message,
-  ].join('\n')
-
-  window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  status.value = {
-    type: 'info',
-    message: 'Your email app should open with the message ready to send. The message is sent only after you send it there.',
+  } finally {
+    sending.value = false
   }
 }
 </script>
@@ -228,8 +225,8 @@ const submit = () => {
             {{ status.message }}
           </div>
 
-          <button type="submit" class="btn btn-primary w-full">
-            <span>Prepare Email</span>
+          <button type="submit" class="btn btn-primary w-full" :disabled="sending">
+            <span>{{ sending ? 'Sending...' : 'Send Message' }}</span>
             <Send :size="16" />
           </button>
         </form>
