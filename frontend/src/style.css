@@ -718,7 +718,7 @@ textarea {
 }
 .hero-bottom {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 32px;
   margin-top: 82px;
@@ -764,10 +764,16 @@ textarea {
   line-height: 1.5;
 }
 .btn-scroll {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   min-height: 44px;
   align-items: center;
+  justify-content: center;
   gap: 9px;
+  margin: 24px auto 0;
+  margin-left: auto;
+  margin-right: auto;
   padding: 0 18px;
   border: 1px solid #262626;
   border-radius: 999px;
@@ -1994,7 +2000,8 @@ textarea.field-input {
     font-size: 9px;
   }
   .btn-scroll {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
     justify-content: center;
   }
   .code-window-header {

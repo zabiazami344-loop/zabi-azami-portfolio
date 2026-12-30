@@ -157,12 +157,12 @@ onUnmounted(() => window.clearTimeout(typingTimer))
             </div>
           </div>
         </div>
-
-        <button class="btn-scroll" @click="scrollTo('#about')" aria-label="Scroll to explore the about section">
-          <span>Scroll to explore</span>
-          <ChevronDown :size="14" />
-        </button>
       </div>
+
+      <button class="btn-scroll" @click="scrollTo('#about')" aria-label="Scroll to explore the about section">
+        <span>Scroll to explore</span>
+        <ChevronDown :size="14" />
+      </button>
     </div>
   </section>
 </template>
